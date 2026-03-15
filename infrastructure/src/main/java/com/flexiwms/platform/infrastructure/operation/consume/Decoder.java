@@ -1,5 +1,7 @@
 package com.flexiwms.platform.infrastructure.operation.consume;
 
+import com.flexiwms.platform.infrastructure.data.Message;
+
 import java.util.HashMap;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;

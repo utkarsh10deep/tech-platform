@@ -34,6 +34,10 @@ public class ObjectPoolItemBookKeeping {
         return currentState == transitionState;
     }
 
+    public final int acquireReference() {
+        return this.objectPoolItemReferenceCount.incrementAndGet();
+    }
+
     public final int releaseReference() {
         return this.objectPoolItemReferenceCount.decrementAndGet();
     }

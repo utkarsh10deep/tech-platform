@@ -1,6 +1,8 @@
 package com.flexiwms.platform.infrastructure.operation.consume;
 
 
+import com.flexiwms.platform.infrastructure.function.Action;
+
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
