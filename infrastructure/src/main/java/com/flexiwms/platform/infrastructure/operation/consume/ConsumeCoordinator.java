@@ -5,7 +5,6 @@ import com.flexiwms.platform.infrastructure.data.Message;
 import com.flexiwms.platform.infrastructure.exceptions.ConsumeException;
 import com.flexiwms.platform.infrastructure.function.Action;
 import com.flexiwms.platform.infrastructure.function.BiFutureConsumer;
-import com.flexiwms.platform.infrastructure.selector.mapselector.MapSelector;
 import com.flexiwms.platform.infrastructure.utils.DisruptorWrapper;
 import com.flexiwms.platform.infrastructure.utils.HashingUtil;
 import com.flexiwms.platform.infrastructure.utils.IsolationBoundaryTag;

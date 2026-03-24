@@ -1,5 +1,7 @@
 package com.flexiwms.platform.infrastructure.resources;
 
+import com.flexiwms.platform.infrastructure.data.Message;
+
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;

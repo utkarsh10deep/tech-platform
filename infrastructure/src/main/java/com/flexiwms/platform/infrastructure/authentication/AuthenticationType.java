@@ -4,5 +4,5 @@ public enum AuthenticationType {
     BASIC,
     TLS,
     MUTUAL_TLS,
-    MTLS_WITH_URS_PWD
+    MTLS_WITH_USR_PWD
 }
