@@ -27,6 +27,7 @@
     <modules>
         <module>infrastructure</module>
         <module>platform-helpers</module>
+        <module>messaging</module>
     </modules>
 
     <dependencyManagement>
