@@ -140,17 +140,17 @@ public final class ProjectionMessageEnricher {
                 archivalMessage
                         .setInboundPayload(inboundPayload)
                         .setSourceResource(inboundPayload.getOperationInfo().getOperationName())
-                        .setDecodeTime(elapsed)
+                        .setDecodeTimes(elapsed)
                         .setDecodeException(throwable);
             }
 
             case HANDLE -> archivalMessage
-                    .setHandleTime(elapsed)
+                    .setHandleTimes(elapsed)
                     .setHandleException(throwable)
                     .setHandledObject(r);
 
             case INTERPRET -> archivalMessage
-                    .setInterpretTime(elapsed)
+                    .setInterpretTimes(elapsed)
                     .setInterpretException(throwable);
 
             case WRITE -> {
@@ -204,7 +204,7 @@ public final class ProjectionMessageEnricher {
                 wrapper.setProjectionMessageFuture(() -> {
                     try {
                         var startTime = archivalMessage.getInboundMessageCreationTimeInMs();
-                        archivalMessage.setE2ETime(end - startTime);
+                        archivalMessage.setE2eTime(end - startTime);
 
                         var projectionSinkResource = ResourceFactory.parse(projectionSink);
                         archivalMessage.setProjectionSink(projectionSinkResource.getIdentifier());
@@ -217,7 +217,7 @@ public final class ProjectionMessageEnricher {
                                         "ProjectionMessage_" + u.getOperationHandlerName())
                                 .setData(archivalMessage.toJson().getBytes());
 
-                        return Writer.writeProjectionBuffer(messageToWrite, u, projectionSinkResource)
+                        return Writer.writeToProjectionBuffer(messageToWrite, u, projectionSinkResource)
                                 .whenComplete((projectionResult, projectionException) -> {
                                     if (projectionException != null) {
                                         log.error("Projection Message could not be written to project sink. Disposing and moving on.",

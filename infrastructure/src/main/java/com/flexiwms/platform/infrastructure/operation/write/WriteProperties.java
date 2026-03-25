@@ -4,11 +4,11 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.flexiwms.platform.infrastructure.operation.OperationHeaders;
 import com.flexiwms.platform.infrastructure.operation.OperationProperties;
 import com.flexiwms.platform.infrastructure.operation.RetryPolicy;
-import com.flexiwms.platform.infrastructure.operation.headers.QuiverOperationHeaders;
+import com.flexiwms.platform.infrastructure.operation.headers.PlatformOperationHeaders;
 import com.flexiwms.platform.infrastructure.resources.ResourceDefinition;
 import com.flexiwms.platform.infrastructure.resources.ResourceFactory;
 import com.flexiwms.platform.infrastructure.tracing.TraceHeaders;
-import com.flexiwms.platform.infrastructure.tracing.headers.QuiverTraceHeaders;
+import com.flexiwms.platform.infrastructure.tracing.headers.PlatformTraceHeaders;
 
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -26,12 +26,12 @@ public final class WriteProperties extends OperationProperties {
      * Use WritePropertiesBuilder instead.
      */
     public WriteProperties() {
-        super("", QuiverTraceHeaders.getInstance(), QuiverOperationHeaders.getInstance());
+        super("", PlatformTraceHeaders.getInstance(), PlatformOperationHeaders.getInstance());
         retryPolicy = RetryPolicy.NONE;
         generateMessageId = true; // DEFAULT always create deterministic message id.
         this.writeInfo = new WriteInformation(
-                QuiverTraceHeaders.getInstance(),
-                QuiverOperationHeaders.getInstance()
+                PlatformTraceHeaders.getInstance(),
+                PlatformOperationHeaders.getInstance()
         );
     }
 
@@ -84,8 +84,8 @@ public final class WriteProperties extends OperationProperties {
         public WritePropertiesBuilder() {
             name = "";
             retryPolicy = RetryPolicy.NONE;
-            traceHeaders = QuiverTraceHeaders.getInstance();
-            operationHeaders = QuiverOperationHeaders.getInstance();
+            traceHeaders = PlatformTraceHeaders.getInstance();
+            operationHeaders = PlatformOperationHeaders.getInstance();
             generateMessageId = true; // DEFAULT always create deterministic message id.
         }
 

@@ -40,7 +40,6 @@ public class SSLUtil {
             final var sslContext = SSLContext.getInstance(TLS);
             sslContext.init(null, trustManagers, new SecureRandom());
             return new SecureSocketContainer(
-                    sslContext,
                     sslContext.getSocketFactory(),
                     (X509TrustManager) trustManagers[0]
             );
@@ -65,7 +64,6 @@ public class SSLUtil {
             keyManagerFactory.init(keyStore, mutualTls.getKeyStorePassword().toCharArray());
             sslContext.init(keyManagerFactory.getKeyManagers(), trustManagers, new SecureRandom());
             return new SecureSocketContainer(
-                    sslContext,
                     sslContext.getSocketFactory(),
                     (X509TrustManager) trustManagers[0]
             );

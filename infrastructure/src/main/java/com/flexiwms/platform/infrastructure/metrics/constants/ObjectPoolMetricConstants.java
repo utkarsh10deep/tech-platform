@@ -42,6 +42,9 @@ public class ObjectPoolMetricConstants {
      */
     public static final String OBJECT_POOL_DWASH_METRICS_LABEL = "DWash";
 
+    /** Alias for pool leak stats / debug output (same series as {@link #OBJECT_POOL_DWASH_METRICS_LABEL}). */
+    public static final String OBJECT_POOL_WASH_METRICS_LABEL = OBJECT_POOL_DWASH_METRICS_LABEL;
+
     /**
      * Constant for object pool capacity used in PoolLeak Metrics
      */

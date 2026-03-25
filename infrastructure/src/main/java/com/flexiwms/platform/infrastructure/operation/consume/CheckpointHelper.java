@@ -1,14 +1,18 @@
 package com.flexiwms.platform.infrastructure.operation.consume;
 
-
+import com.flexiwms.platform.infrastructure.Settings;
+import com.flexiwms.platform.infrastructure.data.Message;
 import com.flexiwms.platform.infrastructure.function.Action;
+import com.flexiwms.platform.infrastructure.utils.ThreadUtil;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
-import java.util.logging.LogManager;
-import java.util.logging.Logger;
+import java.util.function.Supplier;
 
 public class CheckpointHelper {
 
@@ -34,11 +38,15 @@ public class CheckpointHelper {
     private int inactionCount = 0;
     private long lastCheckpointAt = System.currentTimeMillis();
 
+    public CheckpointHelper(final Consumer<Boolean> onCheckpoint) {
+        this.onCheckpoint = onCheckpoint;
+    }
+
     public Optional<Message> add(final Supplier<Optional<Message>> messageSupplier) {
         final var messageRef = new AtomicReference<Optional<Message>>();
         locked(() -> {
             final var message = messageSupplier.get();
-            messageRef.set(messageOpt);
+            messageRef.set(message);
             message.ifPresent(this::markInProgress);
         });
         return messageRef.get();
@@ -72,10 +80,10 @@ public class CheckpointHelper {
     }
 
     private void checkpoint(final boolean force) {
-        if(inProgress.isEmpty()) {
+        if (inProgress.isEmpty()) {
             invokeCheckpoint(false);
         } else {
-            if(force) {
+            if (force) {
                 log.warn("Checkpoint forced. Waiting to processes in progress messages inProgressCount={} inactionCount={} sinceLastCommit={}ms", this::getInprogressCount, () -> inactionCount, () -> System.currentTimeMillis() - lastCheckpointAt);
                 final var isEmpty = new AtomicBoolean();
                 do {
@@ -92,19 +100,20 @@ public class CheckpointHelper {
     }
 
     private void invokeCheckpoint(final boolean forced) {
-        log.trace("Performing checkpoint. Forced={}", ()-> forced);
+        log.trace("Performing checkpoint. Forced={}", () -> forced);
         onCheckpoint.accept(forced);
         inactionCount = 0;
         lastCheckpointAt = System.currentTimeMillis();
     }
 
     private void locked(Action action) {
-        while(!lock.compareAndSet(false, true));
+        while (!lock.compareAndSet(false, true)) {
+            Thread.onSpinWait();
+        }
         try {
             action.invoke();
         } finally {
             lock.set(false);
         }
     }
-
 }

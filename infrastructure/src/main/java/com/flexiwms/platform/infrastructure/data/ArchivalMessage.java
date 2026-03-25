@@ -13,6 +13,7 @@ import com.fasterxml.jackson.databind.SerializerProvider;
 import com.fasterxml.jackson.databind.introspect.Annotated;
 import com.fasterxml.jackson.databind.introspect.JacksonAnnotationIntrospector;
 import com.fasterxml.jackson.databind.jsontype.TypeSerializer;
+import com.flexiwms.platform.infrastructure.utils.JsonHelper;
 import com.flexiwms.platform.infrastructure.utils.ObjectPool;
 
 import java.io.IOException;

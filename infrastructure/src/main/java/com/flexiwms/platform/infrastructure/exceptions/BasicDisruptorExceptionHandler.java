@@ -1,6 +1,6 @@
 package com.flexiwms.platform.infrastructure.exceptions;
 
-
+import com.lmax.disruptor.ExceptionHandler;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 

@@ -1,7 +1,8 @@
 package com.flexiwms.platform.infrastructure.operation;
 
 
-import com.hawkeye.infrastructure.tracing.TraceHeaders;
+import com.flexiwms.platform.infrastructure.operation.OperationHeaders;
+import com.flexiwms.platform.infrastructure.tracing.TraceHeaders;
 
 import static com.google.common.base.Preconditions.checkNotNull;
 

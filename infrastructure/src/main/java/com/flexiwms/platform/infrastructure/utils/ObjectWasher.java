@@ -95,18 +95,18 @@ public final class ObjectWasher {
             final ObjectPool<?> objectPool = entry.getValue();
             final ObjectPool<?>.PoolStats stats = objectPool.stats();
 
-            if ((stats.misses - stats.missesLast) > 0) {
+            if ((stats.misses() - stats.missesLast()) > 0) {
                 IndividualPoolMetrics metrics = IndividualPoolMetrics.create();
                 metrics.setCapacity(objectPool.capacity());
-                metrics.setDWashes(stats.dWashes);
-                metrics.setEvicts(stats.evicts);
-                metrics.setGets(stats.gets);
-                metrics.setGrowths(stats.growths);
-                metrics.setHits(stats.hits);
-                metrics.setMisses(stats.misses);
-                metrics.setPuts(stats.puts);
+                metrics.setdWashes(stats.detatchedWashes());
+                metrics.setEvicts(stats.evicts());
+                metrics.setGets(stats.gets());
+                metrics.setGrowths(stats.growths());
+                metrics.setHits(stats.hits());
+                metrics.setMisses(stats.misses());
+                metrics.setPuts(stats.puts());
                 metrics.setSize(objectPool.size());
-                metrics.setPreAllocated(stats.preAllocatedCount);
+                metrics.setPreAllocated(stats.preallocated());
                 metrics.setPoolName(entry.getKey());
 
                 individualPoolMetricsList.add(metrics);

@@ -39,15 +39,17 @@ final class TimerOperations implements ResourceOperations {
 
     @Override
     public CompletableFuture<ReadResult> read(final ReadInformation readInfo,
-                                              final ResourceDefinition resourceDefinition) throws NonTransientException {
-        throw new NonTransientException(new UnsupportedOperationException("Operation is not supported for this resource"));
+                                              final ResourceDefinition resourceDefinition) {
+        return CompletableFuture.failedFuture(
+                new NonTransientException(new UnsupportedOperationException("Operation is not supported for this resource")));
     }
 
     @Override
     public CompletableFuture<WriteResult> write(final WriteInformation writeInfo,
                                                 final ResourceDefinition resourceDefinition,
-                                                final Message message) throws NonTransientException {
-        throw new NonTransientException(new UnsupportedOperationException("Operation is not supported for this resource"));
+                                                final Message message) {
+        return CompletableFuture.failedFuture(
+                new NonTransientException(new UnsupportedOperationException("Operation is not supported for this resource")));
     }
 
     @Override
@@ -138,7 +140,7 @@ final class TimerOperations implements ResourceOperations {
 
     @Override
     public CompletableFuture<ReadManyResult> readMany(final ReadInformation readInfo,
-                                                      ResourceDefinition definition) throws NonTransientException {
-        throw new UnsupportedOperationException();
+                                                      final ResourceDefinition definition) {
+        return CompletableFuture.failedFuture(new UnsupportedOperationException());
     }
 }

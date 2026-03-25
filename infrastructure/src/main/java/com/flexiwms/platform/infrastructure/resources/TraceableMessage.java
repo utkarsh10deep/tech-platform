@@ -1,10 +1,18 @@
 package com.flexiwms.platform.infrastructure.resources;
 
+import com.flexiwms.platform.infrastructure.Settings;
 import com.flexiwms.platform.infrastructure.data.Message;
+import com.flexiwms.platform.infrastructure.operation.OperationHeaders;
+import com.flexiwms.platform.infrastructure.operation.OperationInfo;
+import com.flexiwms.platform.infrastructure.tracing.TraceInfo;
+import com.flexiwms.platform.infrastructure.tracing.TraceHeaders;
+import com.flexiwms.platform.infrastructure.utils.DateTimeUtil;
+import com.flexiwms.platform.infrastructure.utils.IsolationBoundaryTag;
+import com.flexiwms.platform.infrastructure.utils.UUIDUtil;
+import com.google.common.base.Strings;
 
 import java.util.Map;
 import java.util.Optional;
-import java.util.UUID;
 
 public interface TraceableMessage {
     void setHeader(String key, Object value);
@@ -31,17 +39,17 @@ public interface TraceableMessage {
             metadata.putAll(staticHeaders);
         }
 
-        extractIntoTraceInfo(traceInfo, traceHeaders, metadata);
-        extractIntoOperationInfo(operationInfo, operationHeaders, metadata);
+        extractIntoTraceInfo(traceInfo, traceHeaders, headers);
+        extractIntoOperationInfo(operationInfo, operationHeaders, headers);
         message.setId(Strings.isNullOrEmpty(traceInfo.getSpanId()) ? UUIDUtil.newUUIDWithoutDashes() : traceInfo.getSpanId());
         message.setTimestamp(operationInfo.getTimestamp());
     }
 
-    private void extractIntoTraceInfo (final TraceInfo traceInfo, final TraceHeaders traceHeaders, final Map<String,Object> metadata) {
+    private void extractIntoTraceInfo (final TraceInfo traceInfo, final TraceHeaders traceHeaders, final Map<String,Object> headerMap) {
         traceInfo
-                .setParentId(ofNullableToString(headers.remove(traceHeaders.getParentIdKey())))
-                .setSpanId(ofNullableToString(headers.remove(traceHeaders.getSpanIdKey())))
-                .setTraceId(ofNullableToString(headers.remove(traceHeaders.getTraceIdKey())));
+                .setParentId(ofNullableToString(headerMap.remove(traceHeaders.getParentIdKey())))
+                .setSpanId(ofNullableToString(headerMap.remove(traceHeaders.getSpanIdKey())))
+                .setTraceId(ofNullableToString(headerMap.remove(traceHeaders.getTraceIdKey())));
     }
 
     private void extractIntoOperationInfo (final OperationInfo operationInfo, final OperationHeaders operationHeaders, final Map<String,Object> headers) {
@@ -49,10 +57,10 @@ public interface TraceableMessage {
                 .setOperationName(ofNullableToString(headers.remove(operationHeaders.getOperationNameKey())))
                 .setHostName(ofNullableToString(headers.remove(operationHeaders.getHostNameKey())))
                 .setProducerName(ofNullableToString(headers.remove(operationHeaders.getProducerNameKey())))
-                .setTimestamp(Optional
-                        .ofNullable(headers.remove(operationHeaders.getTimestampKey())))
-                        .map(v -> DateTimeUtil.fromString(ofNullableToString(v)))
-                        .orElse(DateTimeUtil::getDefault()));
+                .setTimestamp(
+                        Optional.ofNullable(headers.remove(operationHeaders.getTimestampKey()))
+                                .map(v -> DateTimeUtil.fromString(ofNullableToString(v)))
+                                .orElseGet(DateTimeUtil::getDefault));
 
     }
 

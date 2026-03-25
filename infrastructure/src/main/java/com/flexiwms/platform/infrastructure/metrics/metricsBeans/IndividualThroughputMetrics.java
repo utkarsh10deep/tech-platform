@@ -22,6 +22,9 @@ public class IndividualThroughputMetrics extends PlatformMetrics<IndividualThrou
 
     private String throughputName;
     private long count;
+    /** Throughput counts from {@link com.flexiwms.platform.infrastructure.metrics.MetricsCollector} decode/write paths. */
+    private long decodeThroughputCount;
+    private long writeThroughputCount;
     private double meanRate;
     private double oneMinuteRate;
     private double fiveMinuteRate;
@@ -41,6 +44,8 @@ public class IndividualThroughputMetrics extends PlatformMetrics<IndividualThrou
         this.oneMinuteRate = 0.0;
         this.fiveMinuteRate = 0.0;
         this.fifteenMinuteRate = 0.0;
+        this.decodeThroughputCount = 0L;
+        this.writeThroughputCount = 0L;
         this.metricsCache.clear();
         setMetricsRecordingTime(0);
         return this;
@@ -50,6 +55,18 @@ public class IndividualThroughputMetrics extends PlatformMetrics<IndividualThrou
 
     public String getThroughputName() { return throughputName; }
     public void setThroughputName(String throughputName) { this.throughputName = throughputName; }
+
+    public void setPipelineName(final String pipelineName) {
+        setThroughputName(pipelineName);
+    }
+
+    public void setThroughputNumberDecode(final long decodeThroughputCount) {
+        this.decodeThroughputCount = decodeThroughputCount;
+    }
+
+    public void setThroughputNumberWrite(final long writeThroughputCount) {
+        this.writeThroughputCount = writeThroughputCount;
+    }
 
     public long getCount() { return count; }
     public void setCount(long count) { this.count = count; }
@@ -84,8 +101,28 @@ public class IndividualThroughputMetrics extends PlatformMetrics<IndividualThrou
                 .withPartialBuilder(metricBuilder)
                 .withCategory(GAUGE)
                 .withGroup(THROUGHPUT_METRICS_GROUP)
+                .withLabel(THROUGHPUT_DECODE_COUNT_LABEL)
+                .withValue(decodeThroughputCount)
+                .withTag(getThroughputName())
+                .withMetricsRecordingTime(metricsRecordingTimeUTC)
+                .withUnit(NOT_SET).build());
+
+        this.metricsCache.add(metricBuilder.aMetric()
+                .withPartialBuilder(metricBuilder)
+                .withCategory(GAUGE)
+                .withGroup(THROUGHPUT_METRICS_GROUP)
+                .withLabel(THROUGHPUT_WRITE_COUNT_LABEL)
+                .withValue(writeThroughputCount)
+                .withTag(getThroughputName())
+                .withMetricsRecordingTime(metricsRecordingTimeUTC)
+                .withUnit(NOT_SET).build());
+
+        this.metricsCache.add(metricBuilder.aMetric()
+                .withPartialBuilder(metricBuilder)
+                .withCategory(GAUGE)
+                .withGroup(THROUGHPUT_METRICS_GROUP)
                 .withLabel(THROUGHPUT_MEAN_RATE_LABEL)
-                .withValue(getMeanRate())
+                .withValue((long) getMeanRate())
                 .withTag(getThroughputName())
                 .withMetricsRecordingTime(metricsRecordingTimeUTC)
                 .withUnit(NOT_SET).build());
@@ -95,7 +132,7 @@ public class IndividualThroughputMetrics extends PlatformMetrics<IndividualThrou
                 .withCategory(GAUGE)
                 .withGroup(THROUGHPUT_METRICS_GROUP)
                 .withLabel(THROUGHPUT_ONE_MINUTE_RATE_LABEL)
-                .withValue(getOneMinuteRate())
+                .withValue((long) getOneMinuteRate())
                 .withTag(getThroughputName())
                 .withMetricsRecordingTime(metricsRecordingTimeUTC)
                 .withUnit(NOT_SET).build());
@@ -105,7 +142,7 @@ public class IndividualThroughputMetrics extends PlatformMetrics<IndividualThrou
                 .withCategory(GAUGE)
                 .withGroup(THROUGHPUT_METRICS_GROUP)
                 .withLabel(THROUGHPUT_FIVE_MINUTE_RATE_LABEL)
-                .withValue(getFiveMinuteRate())
+                .withValue((long) getFiveMinuteRate())
                 .withTag(getThroughputName())
                 .withMetricsRecordingTime(metricsRecordingTimeUTC)
                 .withUnit(NOT_SET).build());
@@ -115,7 +152,7 @@ public class IndividualThroughputMetrics extends PlatformMetrics<IndividualThrou
                 .withCategory(GAUGE)
                 .withGroup(THROUGHPUT_METRICS_GROUP)
                 .withLabel(THROUGHPUT_FIFTEEN_MINUTE_RATE_LABEL)
-                .withValue(getFifteenMinuteRate())
+                .withValue((long) getFifteenMinuteRate())
                 .withTag(getThroughputName())
                 .withMetricsRecordingTime(metricsRecordingTimeUTC)
                 .withUnit(NOT_SET).build());

@@ -5,6 +5,7 @@ import com.google.common.primitives.Ints;
 import com.google.common.primitives.Longs;
 import com.google.common.primitives.Doubles;
 import com.flexiwms.platform.infrastructure.exceptions.NonTransientException;
+import com.flexiwms.platform.infrastructure.selector.Operator;
 
 public class CompareExpression implements Expression {
 

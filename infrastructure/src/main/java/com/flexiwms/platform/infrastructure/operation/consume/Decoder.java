@@ -1,15 +1,37 @@
 package com.flexiwms.platform.infrastructure.operation.consume;
 
 import com.flexiwms.platform.infrastructure.data.Message;
+import com.flexiwms.platform.infrastructure.function.BiFutureFunction;
+import com.flexiwms.platform.infrastructure.operation.OperationConstants;
+import com.flexiwms.platform.infrastructure.operation.OperationContext;
+import com.flexiwms.platform.infrastructure.utils.MeasureUtil;
+import com.flexiwms.platform.infrastructure.utils.ProjectionMessageEnricher;
 
 import java.util.HashMap;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiFunction;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
+
+import static com.flexiwms.platform.infrastructure.operation.OperationContext.IS_ARCHIVAL_ENABLED;
 
 @FunctionalInterface
 public interface Decoder<T> extends BiFutureFunction<Message, OperationContext, Optional<T>>{
+
+    Predicate<String> NO_PROPERTIES_HEADER_FILTER = new Predicate<>() {
+        @Override
+        public boolean test(final String s) {
+            return false;
+        }
+    };
+
+    Predicate<String> NO_PROPAGATED_HEADER_FILTER = new Predicate<>() {
+        @Override
+        public boolean test(final String s) {
+            return false;
+        }
+    };
     static <T> Decoder<T> from(final BiFunction<Message, OperationContext, Optional<T>> function) {
         return (message, context) -> CompletableFuture.supplyAsync(() -> {
             context.apply();
@@ -35,6 +57,11 @@ public interface Decoder<T> extends BiFutureFunction<Message, OperationContext, 
             return apply(message, context);
         };
     }
+
+    default Decoder<T> withPropertiesHeaders(final Predicate<String> propertiesHeaderFilter) {
+        return withPropertiesHeader(propertiesHeaderFilter);
+    }
+
     private void setPropertiesHeaders(Message message, OperationContext context, Predicate<String> propertiesHeaderFilter) {
         var headers = new HashMap<String, Object>();
         for(var entry : message.getMetadata().entrySet()) {
@@ -53,7 +80,8 @@ public interface Decoder<T> extends BiFutureFunction<Message, OperationContext, 
             return apply(message, context);
         };
     }
-    private void setPropagatableHeaders(Message message, OperationContext context, Predicate<String> propagatedHeaderFilter) {
+
+    private void setPropagatedHeaders(Message message, OperationContext context, Predicate<String> propagatedHeaderFilter) {
         var headers = new HashMap<String, Object>();
         for (var entry : message.getMetadata().entrySet()) {
             if (propagatedHeaderFilter.test(entry.getKey())) {

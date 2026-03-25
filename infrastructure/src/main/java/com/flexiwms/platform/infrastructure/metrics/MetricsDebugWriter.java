@@ -239,16 +239,16 @@ class MetricsDebugWriter {
 
             sb.append(String.format(
                     LEFT_JUSTIFIED_FORMATTER,
-                    individualThroughputMetric.getThroughputNumberDecode(),
-                    "DECODE",
-                    individualThroughputMetric.getPipelineName()
+                    individualThroughputMetric.getCount(),
+                    "COUNT",
+                    individualThroughputMetric.getThroughputName()
             )).append("\n");
 
             sb.append(String.format(
                     LEFT_JUSTIFIED_FORMATTER,
-                    individualThroughputMetric.getThroughputNumberWrite(),
-                    "WRITE",
-                    individualThroughputMetric.getPipelineName()
+                    individualThroughputMetric.getMeanRate(),
+                    "MEAN_RATE",
+                    individualThroughputMetric.getThroughputName()
             )).append("\n");
         }
     }

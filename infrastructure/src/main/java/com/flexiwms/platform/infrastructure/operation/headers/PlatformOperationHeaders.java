@@ -1,6 +1,8 @@
 package com.flexiwms.platform.infrastructure.operation.headers;
 
-public class PlatformOperationHeaders implements OperationHeaders{
+import com.flexiwms.platform.infrastructure.operation.OperationHeaders;
+
+public class PlatformOperationHeaders implements OperationHeaders {
     public static final String NAME = "PLATFORM";
     private static final String OPERATION_NAME = "operationName";
     private static final String HOST_NAME = "hostName";

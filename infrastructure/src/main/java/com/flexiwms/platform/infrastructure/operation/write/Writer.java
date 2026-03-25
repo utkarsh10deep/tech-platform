@@ -138,10 +138,8 @@ public final class Writer {
                                             : operation,
                                     OperationConstants.WRITER_GROUP,
                                     OperationConstants.WRITER_ELAPSED_TIME,
-                                    name,
-                                    BiFutureFunction.<Message, OperationContext, WriteResult>apply(
-                                            message,
-                                            context))
+                                    name)
+                                    .apply(message, context)
                                     .whenComplete((result, ex) -> {
                                         if (ex == null) {
                                             context.apply();
@@ -241,10 +239,8 @@ public final class Writer {
                                             : operation,
                                     OperationConstants.WRITER_GROUP,
                                     OperationConstants.WRITER_ELAPSED_TIME,
-                                    name,
-                                    BiFutureFunction.<List<Message>, OperationContext, WriteManyResult>apply(
-                                            messages,
-                                            context))
+                                    name)
+                                    .apply(messages, context)
                                     .whenComplete((result, ex) -> {
                                         if (ex == null) {
                                             context.apply();

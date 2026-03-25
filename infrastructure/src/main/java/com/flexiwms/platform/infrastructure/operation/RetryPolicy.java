@@ -4,8 +4,12 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.flexiwms.platform.infrastructure.exceptions.NonTransientException;
+import com.flexiwms.platform.infrastructure.exceptions.RetriesAbortedException;
+import com.flexiwms.platform.infrastructure.exceptions.RetriesExhaustedException;
+import com.flexiwms.platform.infrastructure.function.SerializablePredicate;
 import net.jodah.failsafe.Failsafe;
-import net.jodah.failsafe.ExecutionAttemptedEvent;
+import net.jodah.failsafe.event.ExecutionAttemptedEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 

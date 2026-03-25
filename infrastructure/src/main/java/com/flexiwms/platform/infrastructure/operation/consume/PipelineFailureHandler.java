@@ -1,16 +1,17 @@
 package com.flexiwms.platform.infrastructure.operation.consume;
 
 import com.flexiwms.platform.infrastructure.data.Message;
+import com.flexiwms.platform.infrastructure.operation.OperationContext;
 
 import java.util.concurrent.CompletableFuture;
-import java.util.function.BiFunction;
 
 @FunctionalInterface
 public interface PipelineFailureHandler {
     CompletableFuture<ConsumeResult> handleFailure(String consumerName,
                                                    String identifier,
+                                                   String replayDestination,
                                                    Throwable ex,
                                                    Message message,
                                                    OperationContext context,
-                                                   BiFunction<Message, OperationContext, ConsumeResult> pipeline);
+                                                   Pipeline pipeline);
 }

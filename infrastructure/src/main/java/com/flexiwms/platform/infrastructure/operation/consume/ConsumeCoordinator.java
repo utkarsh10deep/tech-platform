@@ -2,6 +2,7 @@ package com.flexiwms.platform.infrastructure.operation.consume;
 
 import com.flexiwms.platform.infrastructure.Settings;
 import com.flexiwms.platform.infrastructure.data.Message;
+import com.flexiwms.platform.infrastructure.selector.mapselector.MapSelector;
 import com.flexiwms.platform.infrastructure.exceptions.ConsumeException;
 import com.flexiwms.platform.infrastructure.function.Action;
 import com.flexiwms.platform.infrastructure.function.BiFutureConsumer;
@@ -128,7 +129,6 @@ public final class ConsumeCoordinator {
                         disruptorAttributes,
                         MessageWrapper::new,
                         handlers,
-                        null,
                         Optional.empty());
 
         ringBuffer = disruptorWrapper.getLocalRingBuffer();

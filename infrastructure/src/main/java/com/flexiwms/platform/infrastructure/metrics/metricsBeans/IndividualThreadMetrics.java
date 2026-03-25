@@ -6,6 +6,8 @@ import com.flexiwms.platform.infrastructure.utils.ObjectPool;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.google.common.base.Preconditions.checkNotNull;
+
 import static com.flexiwms.platform.infrastructure.metrics.common.Category.GAUGE;
 import static com.flexiwms.platform.infrastructure.metrics.common.Units.Default.NOT_SET;
 import static com.flexiwms.platform.infrastructure.metrics.constants.ThreadMetricConstants.*;

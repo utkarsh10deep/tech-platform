@@ -14,7 +14,6 @@ import com.flexiwms.platform.infrastructure.operation.write.WriteProperties;
 import com.flexiwms.platform.infrastructure.operation.write.Writer;
 import com.flexiwms.platform.infrastructure.resources.ResourceDefinition;
 import com.flexiwms.platform.infrastructure.resources.ResourceFactory;
-import com.flexiwms.platform.infrastructure.utils.DateTimeUtil;
 import com.flexiwms.platform.infrastructure.utils.JsonHelper;
 import com.flexiwms.platform.infrastructure.utils.ThreadUtil;
 import com.flexiwms.platform.infrastructure.utils.UUIDUtil;
@@ -326,7 +325,7 @@ public class FailureBehavior {
                             new Nack()
                                     .setReason(reasonProvider.apply(message, ex))
                                     .setStatus(statusProvider.apply(message, ex))
-                                    .setOriginalPayload(includeOriginalPayload ? new String(message.getData()) : null));
+                                    .setOriginal(includeOriginalPayload ? new String(message.getData()) : null));
 
         }
     }

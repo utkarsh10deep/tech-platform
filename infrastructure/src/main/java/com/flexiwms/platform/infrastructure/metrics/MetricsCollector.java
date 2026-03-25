@@ -3,11 +3,14 @@ package com.flexiwms.platform.infrastructure.metrics;
 import com.flexiwms.platform.infrastructure.metrics.metricsBeans.*;
 import com.flexiwms.platform.infrastructure.metrics.common.Metric;
 import com.flexiwms.platform.infrastructure.metrics.common.Metric.MetricBuilder;
-import com.flexiwms.platform.infrastructure.metrics.common.OperationConstants;
-import com.flexiwms.platform.infrastructure.settings.Settings;
+import com.flexiwms.platform.infrastructure.Settings;
+import com.flexiwms.platform.infrastructure.operation.OperationConstants;
+import com.flexiwms.platform.infrastructure.utils.DisruptorRegistry;
+import com.flexiwms.platform.infrastructure.exceptions.NonTransientException;
+import com.flexiwms.platform.infrastructure.utils.ObjectWasher;
 import com.google.common.collect.Sets;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.lang.management.*;
 import java.util.*;
@@ -22,7 +25,7 @@ public class MetricsCollector extends Thread {
     private static final MetricsCollector instance = new MetricsCollector();
     private static final String METRICS_COLLECTOR_WRITER = "MetricsCollector-Writer";
 
-    private final Logger logger = LoggerFactory.getLogger(MetricsCollector.class);
+    private final Logger logger = LogManager.getLogger(MetricsCollector.class);
 
     private final ThreadMXBean threadBean;
     private final MemoryMXBean memoryBean;

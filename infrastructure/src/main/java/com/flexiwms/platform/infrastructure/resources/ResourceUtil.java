@@ -121,14 +121,22 @@ public final class ResourceUtil {
     }
 
     public static URI buildUri(String scheme, String host, Map<String,String> parameters) throws URISyntaxException {
-        URIBuilder uriBuilder = new URIBuilder();
-        uriBuilder.setScheme(scheme);
-        uriBuilder.setHost(host);
-
-        for(Map.Entry<String,String> entry: parameters.entrySet()) {
-            uriBuilder.addParameter(entry.getKey(), entry.getValue());
+        StringBuilder query = new StringBuilder();
+        for (Map.Entry<String, String> entry : parameters.entrySet()) {
+            if (query.length() > 0) {
+                query.append('&');
+            }
+            query.append(entry.getKey()).append('=').append(entry.getValue());
         }
-        return uriBuilder.build();
+        String q = query.length() == 0 ? null : query.toString();
+        return new URI(scheme, null, host, -1, null, q, null);
+    }
+
+    /**
+     * Parses a resource URI into query parameters (same rules as {@link ParsedResourceDefinition}).
+     */
+    public static ParsedResourceDefinition parse(final String resourceUri) {
+        return new ParsedResourceDefinition(resourceUri);
     }
 
     public static Optional<Integer> tryParseInteger(String value) {

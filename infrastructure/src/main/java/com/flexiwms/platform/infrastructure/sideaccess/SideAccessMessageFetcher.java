@@ -6,7 +6,7 @@ import com.flexiwms.platform.infrastructure.exceptions.SideAccessException;
 import com.flexiwms.platform.infrastructure.exceptions.SideAccessMessageFetchException;
 import com.flexiwms.platform.infrastructure.operation.OperationContext;
 import com.flexiwms.platform.infrastructure.operation.RetryPolicy;
-import com.flexiwms.platform.infrastructure.operation.headers.QuiverOperationHeaders;
+import com.flexiwms.platform.infrastructure.operation.headers.PlatformOperationHeaders;
 import com.flexiwms.platform.infrastructure.operation.write.WriteProperties;
 import com.flexiwms.platform.infrastructure.operation.write.WriteResult;
 import com.flexiwms.platform.infrastructure.operation.write.Writer;
@@ -15,7 +15,7 @@ import com.flexiwms.platform.infrastructure.resources.ResourceFactory;
 import com.flexiwms.platform.infrastructure.sideaccess.common.KeyValuePreserver;
 import com.flexiwms.platform.infrastructure.sideaccess.common.ReplayMessageRequest;
 import com.flexiwms.platform.infrastructure.tracing.Tracer;
-import com.flexiwms.platform.infrastructure.tracing.headers.QuiverTraceHeaders;
+import com.flexiwms.platform.infrastructure.tracing.headers.PlatformTraceHeaders;
 import com.flexiwms.platform.infrastructure.utils.DateTimeUtil;
 import com.flexiwms.platform.infrastructure.utils.JsonHelper;
 import org.apache.logging.log4j.LogManager;
@@ -103,7 +103,7 @@ public class SideAccessMessageFetcher {
 
         try {
             final var traceableMessage = new SideAccessTraceableMessage();
-            traceableMessage.addHeadersIntoMessage(message, QuiverTraceHeaders.getInstance(), QuiverOperationHeaders.getInstance(), Collections.emptyMap());
+            traceableMessage.addHeadersIntoMessage(message, PlatformTraceHeaders.getInstance(), PlatformOperationHeaders.getInstance(), Collections.emptyMap());
         } catch (Exception ex) {
             message.dispose();
             throw new SideAccessMessageFetchException("Failed to add headers to message. Error message: " + ex.getMessage() + " Cause: " + ex.getCause());

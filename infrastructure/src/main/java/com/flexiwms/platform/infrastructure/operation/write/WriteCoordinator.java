@@ -18,7 +18,7 @@ import java.util.function.Supplier;
 final class WriteCoordinator {
 
     private boolean async;
-    private RingBuffer<WriterWrapper> ringBuffer;
+    private RingBuffer<WriteWrapper> ringBuffer;
     private static final Logger log = LogManager.getLogger(WriteCoordinator.class);
 
     WriteCoordinator() {
@@ -47,15 +47,15 @@ final class WriteCoordinator {
                         .setRingBufferSize(size)
                         .setWaitStrategy(Optional.of(new BlockingWaitStrategy()));
 
-        List<EventHandler<WriterWrapper>> handlers =
+        List<EventHandler<WriteWrapper>> handlers =
                 List.of((writerWrapper, l, b) -> eventHandler(writerWrapper));
 
-        DisruptorWrapper<WriterWrapper> disruptorWrapper =
+        DisruptorWrapper<WriteWrapper> disruptorWrapper =
                 DisruptorWrapper.create(
                         threadName,
                         disruptorName,
                         disruptorAttributes,
-                        WriterWrapper::new,
+                        WriteWrapper::new,
                         handlers,
                         Optional.of(new BasicDisruptorExceptionHandler<>()));
 
@@ -68,7 +68,7 @@ final class WriteCoordinator {
         } else {
             long sequenceId = ringBuffer.next();
             try {
-                WriterWrapper writerWrapper = ringBuffer.get(sequenceId);
+                WriteWrapper writerWrapper = ringBuffer.get(sequenceId);
                 writerWrapper.setWriter(writer);
             } finally {
                 ringBuffer.publish(sequenceId);
@@ -83,24 +83,28 @@ final class WriteCoordinator {
             handleWriteMany(writer.get());
         } else {
 
-            // TODO This needs refinement
-            writer.get().getSuccessResults().forEach(successResults -> {
+            // TODO This needs refinement (ordering vs splitting batch across handlers)
+            final var manyResult = writer.get().join();
+            manyResult.getSuccessResults().forEach(item -> {
                 long sequenceId = ringBuffer.next();
                 try {
-                    WriterWrapper writerWrapper = ringBuffer.get(sequenceId);
+                    WriteWrapper writerWrapper = ringBuffer.get(sequenceId);
                     writerWrapper.setWriter(
-                            () -> CompletableFuture.completedFuture((WriteResult) successResults));
+                            () -> CompletableFuture.completedFuture(item.getWriteManyResultItem()));
                 } finally {
                     ringBuffer.publish(sequenceId);
                 }
             });
 
-            writer.get().getFailedResults().forEach(failedResults -> {
+            manyResult.getFailedResults().forEach(item -> {
                 long sequenceId = ringBuffer.next();
                 try {
-                    WriterWrapper writerWrapper = ringBuffer.get(sequenceId);
+                    WriteWrapper writerWrapper = ringBuffer.get(sequenceId);
+                    final Exception ex = item.getException();
                     writerWrapper.setWriter(
-                            () -> CompletableFuture.completedFuture((WriteResult) failedResults));
+                            () -> ex != null
+                                    ? CompletableFuture.failedFuture(ex)
+                                    : CompletableFuture.completedFuture(item.getWriteManyResultItem()));
                 } finally {
                     ringBuffer.publish(sequenceId);
                 }
@@ -108,7 +112,7 @@ final class WriteCoordinator {
         }
     }
 
-    private void eventHandler(WriterWrapper writerWrapper) {
+    private void eventHandler(WriteWrapper writerWrapper) {
         log.trace(() -> "Executing event from the write buffer");
 
         // The join() here is added to ensure in-order that the disruptor's thread completes the operation

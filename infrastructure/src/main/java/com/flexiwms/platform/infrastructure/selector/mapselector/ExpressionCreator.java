@@ -195,5 +195,4 @@ public class ExpressionCreator {
                     return -1;
             }
         }
-    }
 }

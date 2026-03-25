@@ -1,5 +1,7 @@
 package com.flexiwms.platform.infrastructure.resources;
 
+import com.flexiwms.platform.infrastructure.operation.ResourceOperations;
+
 import java.lang.reflect.Type;
 import java.util.Map;
 import java.util.Optional;

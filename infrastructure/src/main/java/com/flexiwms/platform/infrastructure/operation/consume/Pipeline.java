@@ -20,6 +20,11 @@ interface Pipeline extends BiFutureFunction<Message, OperationContext, ConsumeRe
                 CompletableFuture.completedFuture(ConsumeResult.EMPTY);
     }
 
+    /** Alias for {@link #noOp()} (conditional consumer branch that skips processing). */
+    static Pipeline noop() {
+        return noOp();
+    }
+
     static Pipeline from(
             final BiFutureFunction<Message, OperationContext, ConsumeResult> function) {
         return function::apply;

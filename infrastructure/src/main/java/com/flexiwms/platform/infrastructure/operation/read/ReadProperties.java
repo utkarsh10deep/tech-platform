@@ -3,9 +3,9 @@ package com.flexiwms.platform.infrastructure.operation.read;
 import com.flexiwms.platform.infrastructure.operation.OperationHeaders;
 import com.flexiwms.platform.infrastructure.operation.OperationProperties;
 import com.flexiwms.platform.infrastructure.operation.RetryPolicy;
-import com.flexiwms.platform.infrastructure.operation.headers.QuiverOperationHeaders;
+import com.flexiwms.platform.infrastructure.operation.headers.PlatformOperationHeaders;
 import com.flexiwms.platform.infrastructure.tracing.TraceHeaders;
-import com.flexiwms.platform.infrastructure.tracing.headers.QuiverTraceHeaders;
+import com.flexiwms.platform.infrastructure.tracing.headers.PlatformTraceHeaders;
 
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -47,8 +47,8 @@ public final class ReadProperties extends OperationProperties {
         public ReadPropertiesBuilder() {
             name = "";
             retryPolicy = RetryPolicy.NONE;
-            traceHeaders = QuiverTraceHeaders.getInstance();
-            operationHeaders = QuiverOperationHeaders.getInstance();
+            traceHeaders = PlatformTraceHeaders.getInstance();
+            operationHeaders = PlatformOperationHeaders.getInstance();
         }
 
         public ReadPropertiesBuilder withName(final String name) {

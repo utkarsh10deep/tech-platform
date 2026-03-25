@@ -32,6 +32,14 @@ public class MemoryMetricsConstants {
      */
     public static final String USED_MEMORY_LABEL = "usedMemory";
 
+    public static final String MEMORY_INIT_LABEL = "initMemory";
+
+    public static final String MEMORY_USED_LABEL = USED_MEMORY_LABEL;
+
+    public static final String MEMORY_COMMITTED_LABEL = COMMITTED_MEMORY_LABEL;
+
+    public static final String MEMORY_MAX_LABEL = "maxMemory";
+
     private MemoryMetricsConstants() {
         throw new UnsupportedOperationException(
                 "Static member Utility class, can't be instantiated"

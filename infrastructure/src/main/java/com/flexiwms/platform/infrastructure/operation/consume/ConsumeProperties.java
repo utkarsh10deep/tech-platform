@@ -5,9 +5,9 @@ import com.flexiwms.platform.infrastructure.Settings;
 import com.flexiwms.platform.infrastructure.data.Message;
 import com.flexiwms.platform.infrastructure.operation.OperationHeaders;
 import com.flexiwms.platform.infrastructure.operation.OperationProperties;
-import com.flexiwms.platform.infrastructure.operation.headers.QuiverOperationHeaders;
+import com.flexiwms.platform.infrastructure.operation.headers.PlatformOperationHeaders;
 import com.flexiwms.platform.infrastructure.tracing.TraceHeaders;
-import com.flexiwms.platform.infrastructure.tracing.headers.QuiverTraceHeaders;
+import com.flexiwms.platform.infrastructure.tracing.headers.PlatformTraceHeaders;
 
 import java.util.Optional;
 import java.util.function.Function;
@@ -52,7 +52,7 @@ public final class ConsumeProperties extends OperationProperties {
      * Use ConsumePropertiesBuilder instead.
      */
     public ConsumeProperties() {
-        super("", QuiverTraceHeaders.getInstance(), QuiverOperationHeaders.getInstance());
+        super("", PlatformTraceHeaders.getInstance(), PlatformOperationHeaders.getInstance());
 
         this.failureBehavior = Settings.getInstance().getDefaultFailureBehavior();
         this.cancellationSource = () -> false;
@@ -67,8 +67,8 @@ public final class ConsumeProperties extends OperationProperties {
         this.parallelismFactor = 1;
         this.consumeInfo = new ConsumeInformation(
                 "",
-                QuiverTraceHeaders.getInstance(),
-                QuiverOperationHeaders.getInstance(),
+                PlatformTraceHeaders.getInstance(),
+                PlatformOperationHeaders.getInstance(),
                 partitionId,
                 parallelismFactor
         );
@@ -227,8 +227,8 @@ public final class ConsumeProperties extends OperationProperties {
             traceableHeaderFilter = NO_TRACEABLE_HEADER_FILTER;
             propertiesHeaderFilter = NO_PROPERTIES_HEADER_FILTER;
 
-            traceHeaders = QuiverTraceHeaders.getInstance();
-            operationHeaders = QuiverOperationHeaders.getInstance();
+            traceHeaders = PlatformTraceHeaders.getInstance();
+            operationHeaders = PlatformOperationHeaders.getInstance();
             partitionId = metadata -> Optional.empty();
             parallelismFactor = 1;
         }

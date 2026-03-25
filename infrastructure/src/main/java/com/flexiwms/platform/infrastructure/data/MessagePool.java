@@ -22,6 +22,10 @@ public class MessagePool {
         return instance;
     }
 
+    public Message get() {
+        return newPool.get();
+    }
+
     private static final class MessagePoolFactory implements ObjectPool.ObjectFactory<Message> {
         @Override
         public Message createItem(final ObjectPool.Disposer<Message> disposer) {

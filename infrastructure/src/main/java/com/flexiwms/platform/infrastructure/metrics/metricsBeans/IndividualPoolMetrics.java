@@ -16,7 +16,7 @@ public class IndividualPoolMetrics extends PlatformMetrics<IndividualPoolMetrics
     private final static IndividualPoolMetrics.Factory factory = new IndividualPoolMetrics.Factory();
 
     private final static ObjectPool<IndividualPoolMetrics> entityPool =
-            ObjectPool.create(name -> "individualPoolMetrics", "IndividualPoolMetrics", factory,
+            ObjectPool.create("individualPoolMetrics", "IndividualPoolMetrics", factory,
                     ObjectPool.PoolAttributes.create().setIsThreadSafe(true).setInitCapacity(8).setShouldPreAllocate(true));
 
     private final List<Metric> metricsCache = new ArrayList<>();
@@ -82,6 +82,11 @@ public class IndividualPoolMetrics extends PlatformMetrics<IndividualPoolMetrics
 
     public long getdWashes() { return dWashes; }
     public void setdWashes(long dWashes) { this.dWashes = dWashes; }
+
+    /** @see #getdWashes() */
+    public long getWashes() {
+        return dWashes;
+    }
 
     public long getCapacity() { return capacity; }
     public void setCapacity(long capacity) { this.capacity = capacity; }

@@ -1,12 +1,13 @@
 package com.flexiwms.platform.infrastructure.tracing;
 
+import com.flexiwms.platform.infrastructure.tracing.headers.PlatformTraceHeaders;
 import org.apache.logging.log4j.ThreadContext;
 
 import java.util.Map;
 
 public class CorrelationId {
 
-    private static final QuiverTraceHeaders TRACE_HEADERS = QuiverTraceHeaders.getInstance();
+    private static final PlatformTraceHeaders TRACE_HEADERS = PlatformTraceHeaders.getInstance();
 
     private CorrelationId() {}
 

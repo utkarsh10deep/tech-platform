@@ -1,5 +1,6 @@
 package com.flexiwms.platform.infrastructure.healthcheck;
 
+import com.flexiwms.platform.infrastructure.Settings;
 import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpServer;
 import org.apache.logging.log4j.LogManager;

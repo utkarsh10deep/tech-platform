@@ -1,7 +1,6 @@
 package com.flexiwms.platform.infrastructure.resources;
 
 import com.google.common.collect.Maps;
-import com.flexiwms.platform.infrastructure.exceptions.UnsupportedOperationException;
 import com.flexiwms.platform.infrastructure.exceptions.UriParseException;
 import com.flexiwms.platform.infrastructure.resources.blackhole.BlackHoleDefinition;
 import com.flexiwms.platform.infrastructure.resources.buffer.BufferDefinition;
@@ -56,7 +55,7 @@ public final class ResourceFactory {
         var uriToParse = applySubstitutions(uri);
 
         try {
-            String scheme = new QuiverURI(uriToParse).getScheme();
+            String scheme = new PlatformURI(uriToParse).getScheme();
 
             final Resource resource = registeredResources.get(scheme);
             if (resource != null) {

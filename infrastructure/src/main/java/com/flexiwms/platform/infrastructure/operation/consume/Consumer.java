@@ -47,7 +47,7 @@ public final class Consumer {
                                                           final ResourceDefinition resourceDefinition,
                                                           final BiFunction<Message, OperationContext, Optional<Decoded>> decoder,
                                                           final BiFutureFunction<Decoded, OperationContext, Optional<Handled>> handler,
-                                                          final BiFutureFunction<Handled, OperationContext, Void> interpreter) {
+                                                          final BiFutureFunction<Handled, OperationContext, ConsumeResult> interpreter) {
 
         if (resourceDefinition instanceof ConsumableDefinition consumableDefinition) {
             return consume(properties, consumableDefinition, decoder, handler, interpreter);
@@ -61,7 +61,7 @@ public final class Consumer {
                                                           final ConsumableDefinition consumableDefinition,
                                                           final BiFunction<Message, OperationContext, Optional<Decoded>> decoder,
                                                           final BiFutureFunction<Decoded, OperationContext, Optional<Handled>> handler,
-                                                          final BiFutureFunction<Handled, OperationContext, Void> interpreter) {
+                                                          final BiFutureFunction<Handled, OperationContext, ConsumeResult> interpreter) {
 
         final var pipeline = buildPipeline(
                 properties,
@@ -307,7 +307,7 @@ public final class Consumer {
     static <Decoded, Handled> Pipeline buildPipeline(final ConsumeProperties properties,
                                                      final Decoder<Decoded> decode,
                                                      final Handler<Decoded, Handled> handle,
-                                                     final Interpreter<Handled, Void> interpret) {
+                                                     final Interpreter<Handled, ConsumeResult> interpret) {
 
         return Pipeline.from(multiStageToPipeline(properties, decode, handle, interpret));
     }
@@ -318,7 +318,7 @@ public final class Consumer {
             final ConsumeProperties properties,
             final Decoder<Decoded> decode,
             final Handler<Decoded, Handled> handle,
-            final Interpreter<Handled, Void> interpret) {
+            final Interpreter<Handled, ConsumeResult> interpret) {
 
         final var tag = properties.getName();
         final Supplier<ProjectionMessageEnricher> projectionMessageEnricherSupplier =

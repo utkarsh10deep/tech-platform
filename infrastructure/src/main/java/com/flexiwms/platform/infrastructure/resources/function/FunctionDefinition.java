@@ -7,7 +7,6 @@ import com.flexiwms.platform.infrastructure.resources.ResourceRegistry;
 import com.flexiwms.platform.infrastructure.resources.ResourceUtil;
 
 import java.net.URI;
-import java.util.Collections;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -74,11 +73,6 @@ public class FunctionDefinition extends ConsumableResourceDefinition {
     @Override
     public String getUri() {
         return uri;
-    }
-
-    @Override
-    public Map<String, Object> getStaticHeaders() {
-        return Collections.unmodifiableMap(super.getStaticHeaders());
     }
 
     @Override
