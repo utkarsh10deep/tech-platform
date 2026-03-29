@@ -29,6 +29,8 @@
         <module>infrastructure</module>
         <module>platform-helpers</module>
         <module>messaging</module>
+        <module>api-server</module>
+        <module>persistence</module>
     </modules>
 
     <dependencyManagement>
