@@ -27,7 +27,7 @@ public class HttpServerWrapper {
 
     public void start() {
         server.start();
-        log.info("Hawkeye server started listening on port {}.", server.getAddress().getPort());
+        log.info("FlexiWMS server started listening on port {}.", server.getAddress().getPort());
     }
 
     public void createContext(String path, HttpHandler handler) {

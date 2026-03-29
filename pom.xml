@@ -31,6 +31,8 @@
         <module>messaging</module>
         <module>api-server</module>
         <module>persistence</module>
+        <module>service</module>
+        <module>services-common</module>
     </modules>
 
     <dependencyManagement>
