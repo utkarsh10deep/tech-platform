@@ -3,7 +3,7 @@ package com.flexiwms.platform.api;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.flexiwms.platform.infrastructure.Settings;
 import com.flexiwms.platform.infrastructure.exceptions.NonTransientException;
-import com.flexiwms.platform.infrastructure.healthcheck.HawkeyeHealthApiService;
+import com.flexiwms.platform.infrastructure.healthcheck.FlexiWMSHealthApiService;
 import com.flexiwms.platform.infrastructure.operation.OperationContext;
 import com.flexiwms.platform.api.config.DynamicConfigResourceProvider;
 import com.flexiwms.platform.api.config.PlatformAPIConfig;
@@ -15,9 +15,9 @@ import com.flexiwms.platform.api.errorhandling.NotFoundExceptionMapper;
 import com.flexiwms.platform.api.filters.*;
 import com.flexiwms.platform.api.resource.OperationContextFactory;
 
-import io.dropwizard.core.Application;
-import io.dropwizard.core.setup.Bootstrap;
-import io.dropwizard.core.setup.Environment;
+import io.dropwizard.Application;
+import io.dropwizard.setup.Bootstrap;
+import io.dropwizard.setup.Environment;
 
 import io.federecio.dropwizard.swagger.SwaggerBundle;
 import io.federecio.dropwizard.swagger.SwaggerBundleConfiguration;
@@ -150,8 +150,8 @@ public abstract class PlatformAPIServer extends Application<PlatformAPIConfig> {
 
     private void startHealthServer() throws IOException {
         if (PlatformAPISettings.getInstance().isHealthCheckEnabled()) {
-            HawkeyeHealthApiService.enableReadinessEndpoint();
-            HawkeyeHealthApiService.createAndStartHealthServer();
+            FlexiWMSHealthApiService.enableReadinessEndpoint();
+            FlexiWMSHealthApiService.createAndStartHealthServer();
         }
 
         log.info("Api {} is up and running.", Settings.getInstance().getAppName());

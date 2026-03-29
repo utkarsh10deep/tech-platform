@@ -7,7 +7,7 @@ import com.flexiwms.platform.infrastructure.tracing.TraceHeaders;
 import com.flexiwms.platform.infrastructure.tracing.TraceInfo;
 import com.flexiwms.platform.infrastructure.utils.DateTimeUtil;
 import com.flexiwms.platform.infrastructure.utils.UUIDUtil;
-import com.flexiwms.platform.platform.api.config.PlatformAPISettings;
+import com.flexiwms.platform.api.config.PlatformAPISettings;
 import org.apache.commons.lang.StringEscapeUtils;
 import org.jsoup.Jsoup;
 import org.jsoup.safety.Safelist;

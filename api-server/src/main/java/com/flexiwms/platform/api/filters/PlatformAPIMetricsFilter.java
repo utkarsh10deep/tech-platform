@@ -5,7 +5,7 @@ import com.flexiwms.platform.infrastructure.metrics.MetricsCollector;
 import com.flexiwms.platform.infrastructure.metrics.metricsBeans.APICallMetrics;
 import com.flexiwms.platform.infrastructure.operation.OperationContext;
 import com.flexiwms.platform.infrastructure.resources.http.HttpMethod;
-import com.flexiwms.platform.quiver.api.config.QuiverAPISettings;
+import com.flexiwms.platform.api.config.PlatformAPISettings;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -73,7 +73,7 @@ public class PlatformAPIMetricsFilter implements ContainerRequestFilter, Contain
 
     private boolean bypass(final OperationContext operationContext,
                            final String path) {
-        return QuiverAPISettings.getInstance().getBypassPaths().contains(path) ||
+        return PlatformAPISettings.getInstance().getBypassPaths().contains(path) ||
                 Optional.ofNullable((Boolean) operationContext.getProperty(BYPASS_METRICS)).orElse(false);
     }
 

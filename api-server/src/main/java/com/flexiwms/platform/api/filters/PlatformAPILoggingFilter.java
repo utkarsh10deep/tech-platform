@@ -22,7 +22,7 @@ import java.io.InputStream;
 import java.util.Arrays;
 import java.util.List;
 
-import static com.hawkeye.platform.api.tracing.APIHeaders.ELAPSED_TIME;
+import static com.flexiwms.platform.api.tracing.APIHeaders.ELAPSED_TIME;
 import static javax.ws.rs.Priorities.USER;
 
 @Priority(USER)
