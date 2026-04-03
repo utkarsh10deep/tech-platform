@@ -27,6 +27,7 @@
     <modules>
         <module>scm</module>
         <module>secrets-manager</module>
+        <module>common</module>
     </modules>
 
     <build>

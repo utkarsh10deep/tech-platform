@@ -33,6 +33,7 @@
         <module>persistence</module>
         <module>service</module>
         <module>services-common</module>
+        <module>base</module>
     </modules>
 
     <dependencyManagement>
