@@ -1,7 +1,7 @@
-package com.flexiWMS.common.utils;
+package com.flexiwms.common.utils;
 
-import com.flexiWMS.common.CommonConfig;
-import com.flexiWMS.common.unitconversion.config.MTLSConfig;
+import com.flexiwms.common.CommonConfig;
+import com.flexiwms.common.unitconversion.config.MTLSConfig;
 import com.flexiwms.platform.infrastructure.Settings;
 import com.flexiwms.platform.infrastructure.utils.ConfigHelper;
 import com.flexiwms.platform.infrastructure.utils.JsonHelper;

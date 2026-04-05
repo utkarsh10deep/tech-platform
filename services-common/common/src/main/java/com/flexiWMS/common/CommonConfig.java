@@ -1,4 +1,4 @@
-package com.flexiWMS.common;
+package com.flexiwms.common;
 
 import com.google.common.base.Strings;
 import com.flexiwms.platform.infrastructure.config.Configs;

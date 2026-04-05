@@ -1,6 +1,6 @@
 package com.flexiwms.core.handlers;
 
-import com.flexiWMS.common.wms.contract.WMSFacilityInformation;
+import com.flexiwms.common.wms.contract.WMSFacilityInformation;
 import com.flexiwms.core.adapters.DataAdapter;
 import com.flexiwms.core.utils.ResourceHelper;
 import com.flexiwms.platform.infrastructure.operation.OperationContext;

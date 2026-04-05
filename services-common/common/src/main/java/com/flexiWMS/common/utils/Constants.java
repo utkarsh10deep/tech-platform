@@ -1,4 +1,4 @@
-package com.flexiWMS.common.utils;
+package com.flexiwms.common.utils;
 
 public class Constants {
 

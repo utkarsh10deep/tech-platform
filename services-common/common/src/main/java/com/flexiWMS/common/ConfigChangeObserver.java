@@ -1,8 +1,8 @@
-package com.flexiWMS.common;
+package com.flexiwms.common;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.flexiWMS.common.filechangelistener.FileChangeObserver;
+import com.flexiwms.common.filechangelistener.FileChangeObserver;
 import com.flexiwms.platform.infrastructure.config.Configs;
 import com.flexiwms.platform.infrastructure.exceptions.NonTransientException;
 import com.typesafe.config.Config;

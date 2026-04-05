@@ -1,4 +1,4 @@
-package com.flexiWMS.common.unitconversion.uom;
+package com.flexiwms.common.unitconversion.uom;
 
 public class UnitConfig {
 

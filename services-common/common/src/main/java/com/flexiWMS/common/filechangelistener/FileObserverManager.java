@@ -1,4 +1,4 @@
-package com.flexiWMS.common.filechangelistener;
+package com.flexiwms.common.filechangelistener;
 
 import com.flexiwms.platform.infrastructure.exceptions.NonTransientException;
 import org.apache.logging.log4j.LogManager;

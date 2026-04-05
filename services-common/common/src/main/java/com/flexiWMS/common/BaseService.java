@@ -1,4 +1,4 @@
-package com.flexiWMS.common;
+package com.flexiwms.common;
 
 import com.flexiwms.platform.infrastructure.service.FlexiWMSService;
 import org.apache.logging.log4j.LogManager;

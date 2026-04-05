@@ -1,4 +1,4 @@
-package com.flexiWMS.common.annotations;
+package com.flexiwms.common.annotations;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.Retention;

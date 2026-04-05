@@ -1,7 +1,7 @@
-package com.flexiWMS.common.utils;
+package com.flexiwms.common.utils;
 
-import com.flexiWMS.common.CommonConfig;
-import com.flexiWMS.common.unitconversion.config.UnitConversionConfigs;
+import com.flexiwms.common.CommonConfig;
+import com.flexiwms.common.unitconversion.config.UnitConversionConfigs;
 import com.flexiwms.platform.infrastructure.utils.JsonHelper;
 
 import java.util.function.Supplier;

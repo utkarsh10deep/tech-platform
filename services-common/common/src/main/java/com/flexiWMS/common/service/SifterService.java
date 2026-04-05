@@ -1,6 +1,6 @@
-package com.flexiWMS.common.service;
+package com.flexiwms.common.service;
 
-import com.flexiWMS.common.BaseService;
+import com.flexiwms.common.BaseService;
 import com.flexiwms.platform.infrastructure.exceptions.NonTransientException;
 import com.flexiwms.platform.infrastructure.operation.RetryPolicy;
 import com.flexiwms.platform.infrastructure.operation.consume.ConsumeProperties.ConsumePropertiesBuilder;

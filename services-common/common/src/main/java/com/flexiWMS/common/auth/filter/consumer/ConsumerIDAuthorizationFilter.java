@@ -1,4 +1,4 @@
-package com.flexiWMS.common.auth.filter.consumer;
+package com.flexiwms.common.auth.filter.consumer;
 
 import com.flexiwms.platform.api.filters.authorization.AuthorizationFilter;
 import com.flexiwms.platform.api.filters.authorization.AuthorizationProcessor;

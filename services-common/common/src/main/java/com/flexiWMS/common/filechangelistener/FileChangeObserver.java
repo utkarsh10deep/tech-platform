@@ -1,4 +1,4 @@
-package com.flexiWMS.common.filechangelistener;
+package com.flexiwms.common.filechangelistener;
 
 import java.io.File;
 

@@ -1,6 +1,6 @@
-package com.flexiWMS.common.unitconversion;
+package com.flexiwms.common.unitconversion;
 
-import com.flexiWMS.common.unitconversion.uom.UnitConfig;
+import com.flexiwms.common.unitconversion.uom.UnitConfig;
 
 @FunctionalInterface
 public interface UnitConverter {

@@ -1,4 +1,4 @@
-package com.flexiWMS.common.unitconversion.config;
+package com.flexiwms.common.unitconversion.config;
 
 import java.util.Collections;
 import java.util.Map;

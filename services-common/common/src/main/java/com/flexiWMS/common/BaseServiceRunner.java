@@ -1,8 +1,8 @@
-package com.flexiWMS.common;
+package com.flexiwms.common;
 
 import com.google.common.base.Strings;
-import com.flexiWMS.common.filechangelistener.FileObserverManager;
-import com.flexiWMS.common.utils.HandlerHelper;
+import com.flexiwms.common.filechangelistener.FileObserverManager;
+import com.flexiwms.common.utils.HandlerHelper;
 import com.flexiwms.core.common.Logging;
 import com.flexiwms.core.common.Metrics;
 import com.flexiwms.core.common.MetricsProperties;
@@ -21,9 +21,9 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import static com.flexiWMS.common.CommonConfig.KEY_VALUE_SEPARATOR;
-import static com.flexiWMS.common.CommonConfig.getScopedMultiLineConfig;
-import static com.flexiWMS.common.utils.MTLSUtil.setUpMTLSAuth;
+import static com.flexiwms.common.CommonConfig.KEY_VALUE_SEPARATOR;
+import static com.flexiwms.common.CommonConfig.getScopedMultiLineConfig;
+import static com.flexiwms.common.utils.MTLSUtil.setUpMTLSAuth;
 import static com.flexiwms.platform.infrastructure.Settings.ISOLATION_BOUNDARY_TAG;
 
 public class BaseServiceRunner {

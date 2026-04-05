@@ -2,7 +2,7 @@ package com.flexiwms.core.handlers;
 
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.LoadingCache;
-import com.flexiWMS.common.CommonConfig;
+import com.flexiwms.common.CommonConfig;
 import com.flexiwms.core.handlers.data.CacheProperties;
 import com.flexiwms.core.handlers.data.HandlerProperties;
 import com.flexiwms.platform.infrastructure.data.Message;
@@ -22,8 +22,8 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
-import static com.flexiWMS.common.utils.HandlerHelper.checkIfPresent;
-import static com.flexiWMS.common.utils.HandlerHelper.getCacheLoader;
+import static com.flexiwms.common.utils.HandlerHelper.checkIfPresent;
+import static com.flexiwms.common.utils.HandlerHelper.getCacheLoader;
 
 public class SyncToAsyncHandler<D, H> extends CoreHandler<D, H> {
 

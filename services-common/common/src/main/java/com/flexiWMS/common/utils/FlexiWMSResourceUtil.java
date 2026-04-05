@@ -1,6 +1,6 @@
-package com.flexiWMS.common.utils;
+package com.flexiwms.common.utils;
 
-import com.flexiWMS.common.CommonConfig;
+import com.flexiwms.common.CommonConfig;
 import com.flexiwms.platform.infrastructure.data.Message;
 import com.flexiwms.platform.infrastructure.exceptions.MissingConfigurationException;
 import com.flexiwms.platform.infrastructure.operation.OperationContext;

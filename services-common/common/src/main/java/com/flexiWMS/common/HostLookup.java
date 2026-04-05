@@ -1,4 +1,4 @@
-package com.flexiWMS.common;
+package com.flexiwms.common;
 
 import java.util.HashMap;
 import java.util.Map;

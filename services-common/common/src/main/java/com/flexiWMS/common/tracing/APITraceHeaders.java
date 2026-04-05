@@ -1,4 +1,4 @@
-package com.flexiWMS.common.tracing;
+package com.flexiwms.common.tracing;
 
 import com.flexiwms.platform.infrastructure.tracing.TraceHeaders;
 

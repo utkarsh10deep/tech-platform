@@ -1,9 +1,9 @@
-package com.flexiWMS.common.unitconversion.config;
+package com.flexiwms.common.unitconversion.config;
 
-import com.flexiWMS.common.unitconversion.uom.CubeUOM;
-import com.flexiWMS.common.unitconversion.uom.LinearUOM;
-import com.flexiWMS.common.unitconversion.uom.UnitConfig;
-import com.flexiWMS.common.unitconversion.uom.WeightUOM;
+import com.flexiwms.common.unitconversion.uom.CubeUOM;
+import com.flexiwms.common.unitconversion.uom.LinearUOM;
+import com.flexiwms.common.unitconversion.uom.UnitConfig;
+import com.flexiwms.common.unitconversion.uom.WeightUOM;
 
 public class UOMConfig {
 

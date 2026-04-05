@@ -1,4 +1,4 @@
-package com.flexiWMS.common.unitconversion.config;
+package com.flexiwms.common.unitconversion.config;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.flexiwms.platform.infrastructure.operation.consume.ConsumeProperties;

@@ -1,4 +1,4 @@
-package com.flexiWMS.common.unitconversion.config;
+package com.flexiwms.common.unitconversion.config;
 
 public class FwmsMheUOMConfig {
 

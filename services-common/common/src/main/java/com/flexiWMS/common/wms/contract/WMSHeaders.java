@@ -1,4 +1,4 @@
-package com.flexiWMS.common.wms.contract;
+package com.flexiwms.common.wms.contract;
 
 public class WMSHeaders {
 

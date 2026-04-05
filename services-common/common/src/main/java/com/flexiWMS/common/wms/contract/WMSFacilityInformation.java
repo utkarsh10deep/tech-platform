@@ -1,13 +1,13 @@
-package com.flexiWMS.common.wms.contract;
+package com.flexiwms.common.wms.contract;
 
-import com.flexiWMS.common.CommonConfig;
+import com.flexiwms.common.CommonConfig;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import static com.flexiWMS.common.wms.contract.WMSHeaders.DISTRIBUTOR_ID;
-import static com.flexiWMS.common.wms.contract.WMSHeaders.FACILITY_COUNTRY_CODE;
-import static com.flexiWMS.common.wms.contract.WMSHeaders.SUBCENTER_ID;
+import static com.flexiwms.common.wms.contract.WMSHeaders.DISTRIBUTOR_ID;
+import static com.flexiwms.common.wms.contract.WMSHeaders.FACILITY_COUNTRY_CODE;
+import static com.flexiwms.common.wms.contract.WMSHeaders.SUBCENTER_ID;
 
 public class WMSFacilityInformation {
 

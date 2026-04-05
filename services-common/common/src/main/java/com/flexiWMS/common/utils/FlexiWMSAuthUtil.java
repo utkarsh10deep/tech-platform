@@ -1,4 +1,4 @@
-package com.flexiWMS.common.utils;
+package com.flexiwms.common.utils;
 
 import org.apache.commons.codec.binary.Base64;
 import org.apache.logging.log4j.LogManager;

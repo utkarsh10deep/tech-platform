@@ -1,4 +1,4 @@
-package com.flexiWMS.common;
+package com.flexiwms.common;
 
 
 import com.flexiwms.core.handlers.Handler;
@@ -17,7 +17,7 @@ import com.typesafe.config.ConfigException;
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.flexiWMS.common.utils.FlexiWMSResourceUtil.DEFAULT_PROPAGATION_HEADER_FILTER;
+import static com.flexiwms.common.utils.FlexiWMSResourceUtil.DEFAULT_PROPAGATION_HEADER_FILTER;
 
 public class ProjectionService extends FlexiWMSService {
 

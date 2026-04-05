@@ -1,10 +1,10 @@
-package com.flexiWMS.common.utils;
+package com.flexiwms.common.utils;
 
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
-import com.flexiWMS.common.CommonConfig;
-import com.flexiWMS.common.unitconversion.config.HandlerConsumerConfig;
-import com.flexiWMS.common.unitconversion.config.HandlerWriterConfig;
+import com.flexiwms.common.CommonConfig;
+import com.flexiwms.common.unitconversion.config.HandlerConsumerConfig;
+import com.flexiwms.common.unitconversion.config.HandlerWriterConfig;
 import com.flexiwms.platform.infrastructure.operation.consume.ConsumeProperties.ConsumePropertiesBuilder;
 import com.flexiwms.platform.infrastructure.operation.write.WriteProperties.WritePropertiesBuilder;
 import com.flexiwms.platform.infrastructure.utils.JsonHelper;

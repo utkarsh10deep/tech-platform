@@ -1,6 +1,6 @@
-package com.flexiWMS.common;
+package com.flexiwms.common;
 
-import com.flexiWMS.common.utils.FlexiWMSResourceUtil;
+import com.flexiwms.common.utils.FlexiWMSResourceUtil;
 import com.flexiwms.platform.infrastructure.tracing.headers.PlatformTraceHeaders;
 import com.flexiwms.platform.api.PlatformAPIServer;
 import com.flexiwms.platform.api.config.PlatformAPISettings;

@@ -1,4 +1,4 @@
-package com.flexiWMS.common.auth.filter.consumer;
+package com.flexiwms.common.auth.filter.consumer;
 
 import com.flexiwms.platform.api.filters.authorization.AuthorizationEvaluator;
 import org.apache.logging.log4j.LogManager;
@@ -6,7 +6,7 @@ import org.apache.logging.log4j.Logger;
 
 import javax.ws.rs.container.ContainerRequestContext;
 
-import static com.flexiWMS.common.auth.filter.consumer.ConsumerIDAuthorizationFilter.CONSUMER_ID_HEADER;
+import static com.flexiwms.common.auth.filter.consumer.ConsumerIDAuthorizationFilter.CONSUMER_ID_HEADER;
 
 public class ConsumerIDAuthorizationEvaluator implements AuthorizationEvaluator {
 

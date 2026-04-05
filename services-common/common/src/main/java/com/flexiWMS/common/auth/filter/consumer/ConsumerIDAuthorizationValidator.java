@@ -1,4 +1,4 @@
-package com.flexiWMS.common.auth.filter.consumer;
+package com.flexiwms.common.auth.filter.consumer;
 
 import com.google.common.base.Strings;
 import com.flexiwms.platform.api.config.AuthorizationContext;
@@ -10,7 +10,7 @@ import javax.ws.rs.container.ContainerRequestContext;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import static com.flexiWMS.common.auth.filter.consumer.ConsumerIDAuthorizationFilter.CONSUMER_ID_HEADER;
+import static com.flexiwms.common.auth.filter.consumer.ConsumerIDAuthorizationFilter.CONSUMER_ID_HEADER;
 
 public class ConsumerIDAuthorizationValidator implements AuthorizationValidator {
 

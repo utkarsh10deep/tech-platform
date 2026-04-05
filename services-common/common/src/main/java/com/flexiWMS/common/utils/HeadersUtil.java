@@ -1,4 +1,4 @@
-package com.flexiWMS.common.utils;
+package com.flexiwms.common.utils;
 
 import javax.ws.rs.core.HttpHeaders;
 import java.util.Arrays;
