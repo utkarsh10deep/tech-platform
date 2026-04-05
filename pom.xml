@@ -27,10 +27,13 @@
 
     <modules>
         <module>infrastructure</module>
-        <module>platform-helpers</module>
+        <module>helpers</module>
         <module>messaging</module>
         <module>api-server</module>
         <module>persistence</module>
+        <module>service</module>
+        <module>services-common</module>
+        <module>base</module>
     </modules>
 
     <dependencyManagement>

@@ -20,7 +20,7 @@
     <dependencies>
         <dependency>
             <groupId>com.flexiwms.platform</groupId>
-            <artifactId>platform-helpers</artifactId>
+            <artifactId>helpers</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>
