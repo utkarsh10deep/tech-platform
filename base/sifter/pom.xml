@@ -30,11 +30,6 @@
         </dependency>
         <dependency>
             <groupId>com.flexiwms.platform</groupId>
-            <artifactId>api-server</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.flexiwms.platform</groupId>
             <artifactId>messaging</artifactId>
             <version>${project.version}</version>
         </dependency>
@@ -42,6 +37,12 @@
             <groupId>org.apache.httpcomponents</groupId>
             <artifactId>httpclient</artifactId>
             <version>4.5.14</version>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 

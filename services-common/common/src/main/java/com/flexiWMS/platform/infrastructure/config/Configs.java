@@ -3,8 +3,6 @@ package com.flexiwms.platform.infrastructure.config;
 import com.typesafe.config.Config;
 import com.typesafe.config.ConfigFactory;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Properties;
 
 public final class Configs {
@@ -25,12 +23,9 @@ public final class Configs {
         }
 
         public Builder withSystemProperties() {
-            Properties sys = System.getProperties();
-            Map<String, Object> values = new HashMap<>();
-            for (String name : sys.stringPropertyNames()) {
-                values.put(name, sys.getProperty(name));
-            }
-            config = ConfigFactory.parseMap(values).withFallback(config);
+            // Use parseProperties, not parseMap: dotted keys (e.g. java.version) must follow
+            // Properties semantics; parseMap can produce invalid overlapping paths for Typesafe Config.
+            config = ConfigFactory.parseProperties(System.getProperties()).withFallback(config);
             return this;
         }
 

@@ -65,7 +65,7 @@ public class LogSettings {
 
         @Override
         public String toString() {
-            if (this == JSON_LAYOUT) return "ExtendedJsonLayout";
+            if (this == JSON_LAYOUT) return "JsonLayout";
             if (this == PATTERN_LAYOUT) return "PatternLayout";
             return LogLayout.class.getTypeName();
         }

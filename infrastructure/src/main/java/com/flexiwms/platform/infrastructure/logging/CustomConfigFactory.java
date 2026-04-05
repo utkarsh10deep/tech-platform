@@ -37,11 +37,7 @@ class CustomConfigFactory extends ConfigurationFactory {
             String key,
             String value) {
 
-        layout.addComponent(
-                builder.newComponent("KeyValuePair")
-                        .addAttribute("key", key)
-                        .addAttribute("value", value)
-        );
+        layout.addComponent(builder.newKeyValuePair(key, value));
     }
 
     private void injectCorrelationIdInLayout(
