@@ -4,7 +4,7 @@ import com.flexiwms.platform.infrastructure.tracing.TraceHeaders;
 
 public class PlatformTraceHeaders implements TraceHeaders {
 
-    public static final String NAME = "QUIVER";
+    public static final String NAME = "PLATFORM";
 
     private static final String TRACE_ID = "correlationId";
     private static final String SPAN_ID = "messageId";

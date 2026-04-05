@@ -111,7 +111,7 @@ final class TimerOperations implements ResourceOperations {
 
                 final var operationInfo = message.getOperationInfo();
                 operationInfo
-                        .setOperationName("QuiverTimer")
+                        .setOperationName("PlatformTimer")
                         .setTimestamp(message.getTimestamp());
 
                 final var staticHeaders = timerDefinition.getStaticHeaders();

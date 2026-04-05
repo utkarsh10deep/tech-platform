@@ -27,7 +27,7 @@ public class GenericExceptionMapper implements ExceptionMapper<Throwable> {
         ex.printStackTrace(new PrintWriter(errorStackTrace));
         errorMessage.setDeveloperMessage(errorStackTrace.toString());
 
-        errorMessage.setLink(AppConstants.HAWKEYE_API_URI);
+        errorMessage.setLink(AppConstants.FLEXIWMS_API_URI);
 
         return Response.status(errorMessage.getStatus())
                 .entity(errorMessage)

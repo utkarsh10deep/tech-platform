@@ -1,5 +1,5 @@
-com.hawkeye.platform.infrastructure.persistence.resources.cosmosDB.CosmosResource
-com.hawkeye.platform.infrastructure.persistence.resources.sql.SQLResource
-com.hawkeye.platform.infrastructure.persistence.resources.persistenceblackhole.PersistenceBlackHoleResource
-com.hawkeye.platform.infrastructure.persistence.resources.sftp.SftpResource
-com.hawkeye.platform.infrastructure.persistence.resources.azure.storage.blob.AzureBlobResource
+com.flexiwms.platform.infrastructure.persistence.resources.cosmosDB.CosmosResource
+com.flexiwms.platform.infrastructure.persistence.resources.sql.SQLResource
+com.flexiwms.platform.infrastructure.persistence.resources.persistenceblackhole.PersistenceBlackHoleResource
+com.flexiwms.platform.infrastructure.persistence.resources.sftp.SftpResource
+com.flexiwms.platform.infrastructure.persistence.resources.azure.storage.blob.AzureBlobResource

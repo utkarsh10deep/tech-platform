@@ -57,7 +57,7 @@ class ExceptionMappersTest {
         assertEquals("boom", em.getMessage());
         assertNotNull(em.getDeveloperMessage());
         assertTrue(em.getDeveloperMessage().contains("IllegalStateException"));
-        assertEquals(AppConstants.HAWKEYE_API_URI, em.getLink());
+        assertEquals(AppConstants.FLEXIWMS_API_URI, em.getLink());
     }
 
     @Test

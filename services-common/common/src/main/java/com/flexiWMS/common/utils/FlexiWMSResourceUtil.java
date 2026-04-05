@@ -76,7 +76,7 @@ public class FlexiWMSResourceUtil {
                 .withPropertiesHeaderFilter(getPropertiesHeaderFilter(CommonConfig.Site.propertiesHeaders.get()));
     }
 
-    public static PlatformAPISettings getDefaultQuiverApiSettings() {
+    public static PlatformAPISettings getDefaultPlatformApiSettings() {
         return PlatformAPISettings.getInstance()
                 .setPropagatedHeaders(getApiPropagatableHeaderFilterWithExclusionApplied(CommonConfig.Site.excludedHeaders.get()))
                 .setTraceableHeaders(getTraceableHeaderFilter(CommonConfig.Site.traceableHeaders.get()))

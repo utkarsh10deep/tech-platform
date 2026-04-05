@@ -129,7 +129,7 @@ public class BaseServiceRunner {
 
     public static void initIBMMQ() {
         Settings.getInstance()
-                .setAuthentication(CommonConfig.HAWKEYE_IBMMQ_AUTH_PARAM,
+                .setAuthentication(CommonConfig.FLEXIWMS_IBMMQ_AUTH_PARAM,
                         new BasicAuthentication(
                                 CommonConfig.Hosts.IBMQ.getUserName.get(),
                                 CommonConfig.Hosts.IBMQ.getPassword.get()

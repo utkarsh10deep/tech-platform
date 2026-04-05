@@ -12,7 +12,7 @@ public class Configuration {
     private static final String ENVIRONMENT_OPTION_B = "runtime.context.environmentType";
     private static final String ENVIRONMENT_ENV_VARIABLE = "environment";
     private static final String DEFAULT_ENVIRONMENT = "prod";
-    private static final String MESSAGE_PROCESSOR_ADDRESS_PREFIX = "http://hawkeye-platform-jobs-";
+    private static final String MESSAGE_PROCESSOR_ADDRESS_PREFIX = "http://flexiwms-platform-jobs-";
     private static final String MESSAGE_PROCESSOR_ADDRESS_POSTFIX = ".us.walmart.com/api/v1/replay/message";
 
     public static String getMessageProcessorAddress() {

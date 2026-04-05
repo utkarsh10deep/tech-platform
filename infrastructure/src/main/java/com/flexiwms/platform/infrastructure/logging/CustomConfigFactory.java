@@ -58,8 +58,10 @@ class CustomConfigFactory extends ConfigurationFactory {
                 // adds the thread context map to the json message
                 layout.addAttribute("properties", true);
 
-                // disable indentation and line breaks
-                layout.addAttribute("compact", true);
+                // Single-line JSON by default; use -DlogJsonPretty=true for indented, multi-line JSON
+                final boolean jsonCompact =
+                        !Boolean.parseBoolean(System.getProperty("logJsonPretty", "false"));
+                layout.addAttribute("compact", jsonCompact);
 
                 // add newline at end
                 layout.addAttribute("eventEol", true);

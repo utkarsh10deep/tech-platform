@@ -9,7 +9,7 @@ import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 
 /**
- * The type Quiver metrics is base class for all the Quiver Metrics.
+ * The type Platform metrics is base class for all the Platform Metrics.
  *
  * @param <T> the type parameter
  */
@@ -55,7 +55,7 @@ public abstract class PlatformMetrics<T extends PlatformMetrics<T>> extends Obje
      * Initialize method initialize pool with supplied disposer.
      *
      * @param disposer The disposer that should be invoked to initialize the pool
-     * @return return the child class of QuiverMetrics
+     * @return return the child class of PlatformMetrics
      */
     @SuppressWarnings("unchecked")
     public T initialize(ObjectPool.Disposer<T> disposer) {

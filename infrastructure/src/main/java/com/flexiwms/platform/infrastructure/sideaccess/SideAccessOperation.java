@@ -18,7 +18,7 @@ import java.time.ZonedDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.concurrent.CompletableFuture;
 
-import static com.flexiwms.platform.infrastructure.sideaccess.common.Constants.QUIVER_HTTP_REPLAY_HEADER_NUMBER;
+import static com.flexiwms.platform.infrastructure.sideaccess.common.Constants.PLATFORM_HTTP_REPLAY_HEADER_NUMBER;
 
 public class SideAccessOperation {
 
@@ -160,8 +160,8 @@ public class SideAccessOperation {
             Message m,
             SideAccessPipelineExecutor executor,
             FetchAndExecuteState state) {
-        if (m.getMetadata().containsKey(QUIVER_HTTP_REPLAY_HEADER_NUMBER)) {
-            String actualMessageNumber = (String) m.getMetadata().get(QUIVER_HTTP_REPLAY_HEADER_NUMBER);
+        if (m.getMetadata().containsKey(PLATFORM_HTTP_REPLAY_HEADER_NUMBER)) {
+            String actualMessageNumber = (String) m.getMetadata().get(PLATFORM_HTTP_REPLAY_HEADER_NUMBER);
             if (Long.parseLong(actualMessageNumber) != executor.getNumberOfExecutions() + 1) {
                 log.error(
                         "Received message #{} from message-processor but expected #{}",
@@ -170,13 +170,13 @@ public class SideAccessOperation {
                 );
                 state.setShouldBackoff(true);
             } else {
-                m.getMetadata().remove(QUIVER_HTTP_REPLAY_HEADER_NUMBER);
+                m.getMetadata().remove(PLATFORM_HTTP_REPLAY_HEADER_NUMBER);
                 state.recordExecution(executor.executePipeline(m));
             }
         } else {
             log.debug(
                     "Retrieved response from message-processor does not contain message number header key {}.",
-                    () -> QUIVER_HTTP_REPLAY_HEADER_NUMBER
+                    () -> PLATFORM_HTTP_REPLAY_HEADER_NUMBER
             );
             state.setShouldBackoff(true);
         }
