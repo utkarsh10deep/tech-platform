@@ -36,22 +36,22 @@ public class HostLookup {
     }
 
     public static void initLookup() {
-        lookup.put(WMS_KAFKA, CommonConfig.Hosts.Kafka.hawkeye);
+        lookup.put(WMS_KAFKA, CommonConfig.Hosts.Kafka.flexiwms);
         lookup.put(LOCAL_KAFKA, () -> "localHost:9092");
-        lookup.put(FlexiWMS_KAFKA, CommonConfig.Hosts.Kafka.hawkeye);
+        lookup.put(FlexiWMS_KAFKA, CommonConfig.Hosts.Kafka.flexiwms);
         lookup.put(THOR_KAFKA, CommonConfig.Hosts.Kafka.thor);
         lookup.put(TRANSPORTATION_KAFKA, CommonConfig.Hosts.Kafka.transportation);
         lookup.put(PACKSIZE_KAFKA, CommonConfig.Hosts.Kafka.packsize);
         lookup.put(I2N_KAFKA, CommonConfig.Hosts.Kafka.i2n);
-        lookup.put(FlexiWMS_IBMMQ, CommonConfig.Hosts.IBMQ.hawkeye);
-        lookup.put(FlexiWMS_COSMOS, CommonConfig.Hosts.Cosmos.hawkeye);
-        lookup.put(FlexiWMS_SQL, CommonConfig.Hosts.Sql.hawkeye);
-        lookup.put(FlexiWMS_LOCAL_DATASTORE, CommonConfig.Hosts.Sql.hawkeyeLocalDatastore);
+        lookup.put(FlexiWMS_IBMMQ, CommonConfig.Hosts.IBMQ.flexiwms);
+        lookup.put(FlexiWMS_COSMOS, CommonConfig.Hosts.Cosmos.flexiwms);
+        lookup.put(FlexiWMS_SQL, CommonConfig.Hosts.Sql.flexiwms);
+        lookup.put(FlexiWMS_LOCAL_DATASTORE, CommonConfig.Hosts.Sql.flexiwmsLocalDatastore);
         lookup.put(ALERT_KAFKA, CommonConfig.Hosts.Kafka.alert);
         lookup.put(EI_KAFKA, CommonConfig.Hosts.Kafka.ei);
         lookup.put(GIF_KAFKA, CommonConfig.Hosts.Kafka.gif);
-        lookup.put(FlexiWMS_AZURE_SQL, CommonConfig.Hosts.AzureSql.hawkeye);
-        lookup.put(FlexiWMS_SQL_READONLY, CommonConfig.Hosts.SqlReadOnly.hawkeye);
+        lookup.put(FlexiWMS_AZURE_SQL, CommonConfig.Hosts.AzureSql.flexiwms);
+        lookup.put(FlexiWMS_SQL_READONLY, CommonConfig.Hosts.SqlReadOnly.flexiwms);
     }
 
     public static void addToLookup(Map<String, String> toAdd) {

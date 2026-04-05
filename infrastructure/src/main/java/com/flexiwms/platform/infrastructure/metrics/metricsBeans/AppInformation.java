@@ -2,10 +2,10 @@ package com.flexiwms.platform.infrastructure.metrics.metricsBeans;
 
 import com.flexiwms.platform.infrastructure.utils.EnvironmentUtils;
 
-// TODO: This class should be refactored or completely removed so that there is nothing about facilities within Quiver
+// TODO: This class should be refactored or completely removed so that there is nothing about facilities within Platform
 public class AppInformation {
 
-    private static final String FACILITY_ID = "hawkeye.service.fcid";
+    private static final String FACILITY_ID = "flexiwms.service.fcid";
     private static final String ENVIRONMENT_TYPE = "environment";
 
     private String facilityId;

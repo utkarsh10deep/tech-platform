@@ -16,7 +16,7 @@ public class DebeziumConfig {
 
     public static final String DEB_TOPIC_PREFIX_KEY = "topic.prefix";
     public static final String DEB_DATABASE_NAME_KEY = "database.names";
-    public static final String DEB_TOPIC_PREFIX_VALUE = "hawkeye";
+    public static final String DEB_TOPIC_PREFIX_VALUE = "flexiwms";
     public static final String DEB_SERVER_ID = "database.server.id";
     public static final String FALSE = "false";
 

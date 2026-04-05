@@ -19,7 +19,7 @@ import static com.flexiwms.platform.api.filters.FilterPriorities.BYPASS;
 public final class PlatformHealthCheckFilter implements ContainerRequestFilter {
 
     private HealthCheckRegistry registry;
-    public static String DEFAULT_CHECK_ENDPOINT = "quiver/health";
+    public static String DEFAULT_CHECK_ENDPOINT = "platform/health";
 
     public PlatformHealthCheckFilter(HealthCheckRegistry registry) {
         this.registry = registry;

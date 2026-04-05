@@ -3,6 +3,7 @@ package com.flexiwms.core.common;
 import com.flexiwms.platform.infrastructure.logging.LogSettings;
 import org.apache.logging.log4j.Level;
 
+import java.util.Objects;
 import java.util.stream.Stream;
 
 public class Logging {
@@ -39,14 +40,39 @@ public class Logging {
 
         public static void setLoggingLevels(Stream<String> loggingLevels) {
             loggingLevels
-                    .map(s -> {
-                        final var kv = s.split(KEY_VALUE_SEPARATOR);
-                        return new LogLevel(kv[0], Level.getLevel(kv[1]));
-                    })
+                    .map(Levels::parseLogLevelLine)
+                    .filter(Objects::nonNull)
                     .forEach(level ->
                             LogSettings.getInstance()
                                     .changeLevel(level.getLogger(), level.getLevel())
                     );
+        }
+
+        /**
+         * Accepts {@code LoggerName=LEVEL} (per line) or a single {@code LEVEL} for the root logger
+         * (e.g. {@code -Dlogging.levels=WARN}).
+         */
+        private static LogLevel parseLogLevelLine(String line) {
+            final var trimmed = line.trim();
+            if (trimmed.isEmpty()) {
+                return null;
+            }
+            if (!trimmed.contains(KEY_VALUE_SEPARATOR)) {
+                final var level = Level.getLevel(trimmed);
+                if (level == null) {
+                    throw new IllegalArgumentException(
+                            "logging.levels: invalid level '" + trimmed + "' (use e.g. INFO, WARN, or logger=LEVEL)");
+                }
+                return new LogLevel("", level);
+            }
+            final var kv = trimmed.split(KEY_VALUE_SEPARATOR, 2);
+            final var loggerName = kv[0].trim();
+            final var level = Level.getLevel(kv[1].trim());
+            if (level == null) {
+                throw new IllegalArgumentException(
+                        "logging.levels: invalid level '" + kv[1].trim() + "' for logger '" + loggerName + "'");
+            }
+            return new LogLevel(loggerName, level);
         }
     }
 }

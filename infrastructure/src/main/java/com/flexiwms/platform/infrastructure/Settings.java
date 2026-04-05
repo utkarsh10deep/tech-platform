@@ -42,7 +42,7 @@ public final class Settings {
     private boolean useJackson = true;
 
     private Settings() {
-        this.appName = EnvironmentUtils.getSystemPropertyWithFallback(String.class, APP_NAME, "Quiver_Default_AppName");
+        this.appName = EnvironmentUtils.getSystemPropertyWithFallback(String.class, APP_NAME, "Platform_Default_AppName");
 
         try {
             this.localHostProperties = InetAddress.getLocalHost();

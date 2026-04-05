@@ -138,13 +138,13 @@ public abstract class FlexiWMSHealthApiService {
                 "UpdateLogLevel endpoint.",
                 FlexiWMSSystemInfoApiService.logLevelUpdateHttpHandler,
                 getServiceLogLevelUpdateEndpoint(),
-                "/quiver/log/level"
+                "/platform/log/level"
         );
 
         serverManager.addEndpoint(
                 "Endpoint for getting a list of all available health endpoints.",
                 serverManager.listEndpointsHttpHandler,
-                "/quiver"
+                "/platform"
         );
 
         try {
@@ -152,13 +152,13 @@ public abstract class FlexiWMSHealthApiService {
             serverManager.addEndpoint(
                     "Endpoint for listing all the pipeline names available through side access.",
                     SideAccessApi.sideAccessPipelineNamesHttpHandler,
-                    "/quiver/side/access/pipeline/names"
+                    "/platform/side/access/pipeline/names"
             );
 
             serverManager.addEndpoint(
                     "Endpoint for executing a pipeline through side access.",
                     SideAccessApi.sideAccessReplayToPipelineHttpHandler,
-                    "/quiver/side/access/replay/to/pipeline"
+                    "/platform/side/access/replay/to/pipeline"
             );
 
         } catch (Exception e) {

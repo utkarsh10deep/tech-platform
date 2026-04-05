@@ -11,8 +11,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static com.flexiwms.platform.infrastructure.sideaccess.common.Constants.QUIVER_HTTP_REPLAY_HEADER_KEYS;
-import static com.flexiwms.platform.infrastructure.sideaccess.common.Constants.QUIVER_HTTP_REPLAY_HEADER_VALUES;
+import static com.flexiwms.platform.infrastructure.sideaccess.common.Constants.PLATFORM_HTTP_REPLAY_HEADER_KEYS;
+import static com.flexiwms.platform.infrastructure.sideaccess.common.Constants.PLATFORM_HTTP_REPLAY_HEADER_VALUES;
 
 public class KeyValuePreserver {
 
@@ -25,8 +25,8 @@ public class KeyValuePreserver {
     }
 
     private KeyValuePreserver(WriteResult writeResult) {
-        String headerKeysJson = (String) writeResult.getMetadata().get(QUIVER_HTTP_REPLAY_HEADER_KEYS);
-        String headerValuesJson = (String) writeResult.getMetadata().get(QUIVER_HTTP_REPLAY_HEADER_VALUES);
+        String headerKeysJson = (String) writeResult.getMetadata().get(PLATFORM_HTTP_REPLAY_HEADER_KEYS);
+        String headerValuesJson = (String) writeResult.getMetadata().get(PLATFORM_HTTP_REPLAY_HEADER_VALUES);
 
         this.headerKeys = JsonHelper.getInstance().deserializeAsList(String.class, headerKeysJson);
         this.headerValues = JsonHelper.getInstance().deserializeAsList(String.class, headerValuesJson);
@@ -50,11 +50,11 @@ public class KeyValuePreserver {
 
         public void injectToMessageForHttpTransfer(Message m) {
             m.addMetadata(
-                    QUIVER_HTTP_REPLAY_HEADER_KEYS,
+                    PLATFORM_HTTP_REPLAY_HEADER_KEYS,
                     JsonHelper.getInstance().serializeToString(preserver.headerKeys));
 
             m.addMetadata(
-                    QUIVER_HTTP_REPLAY_HEADER_VALUES,
+                    PLATFORM_HTTP_REPLAY_HEADER_VALUES,
                     JsonHelper.getInstance().serializeToString(preserver.headerValues));
         }
     }

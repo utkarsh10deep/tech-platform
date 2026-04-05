@@ -18,7 +18,7 @@ public abstract class BaseApiServer extends PlatformAPIServer {
 
     public PlatformAPISettings initApiServer() {
         log.info("Initializing Api Server:{}", name);
-        return FlexiWMSResourceUtil.getDefaultQuiverApiSettings()
+        return FlexiWMSResourceUtil.getDefaultPlatformApiSettings()
                 .setTraceHeaders(PlatformTraceHeaders.getInstance())
                 .setHealthCheckEnabled(true)
                 .setApiHealthFun(() -> Boolean.TRUE);

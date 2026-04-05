@@ -5,7 +5,7 @@ package com.flexiwms.platform.infrastructure.metrics.constants;
  */
 public class APIMetricConstants {
 
-    public static final String API_METRICS_GROUP = "QuiverAPI";
+    public static final String API_METRICS_GROUP = "PlatformAPI";
 
     public static final String API_METRICS_LATENCY_LABEL = "Total";
 

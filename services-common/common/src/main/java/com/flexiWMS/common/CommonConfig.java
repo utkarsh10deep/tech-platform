@@ -39,7 +39,7 @@ public class CommonConfig {
     public static final String NEW_LINE_CHARACTER = "\n";
     public static final String KEY_VALUE_SEPARATOR = "=";
     public static final String PATH_SEPARATOR = ".";
-    public static final String HAWKEYE_IBMMQ_AUTH_PARAM = "hawkeye-ibmmq-auth";
+    public static final String FLEXIWMS_IBMMQ_AUTH_PARAM = "flexiwms-ibmmq-auth";
 
     private static Config config;
     private static final String CONFIG_STORE = "configStore";
@@ -50,7 +50,7 @@ public class CommonConfig {
     private static final String DEFAULT_CONFIG_DIRECTORY_LEVEL_DELIMITER = ".";
 
     private static final String FACILITY_NUMBER = "facility.facilityNum";
-    private static final String FCID = "hawkeye.service.fcid";
+    private static final String FCID = "flexiwms.service.fcid";
     private static final String FACILITY_COUNTRY_CODE = "facility.facilityCountryCode";
     private static final String SUBCENTER_ID_CODE = "facility.subcenterIdCode";
     private static final String DISTRIBUTOR_ID_CODE = "facility.distributorIdCode";
@@ -63,14 +63,14 @@ public class CommonConfig {
     private static final String HANDLER_WRITER_CONFIGS = "handler.writer.configs";
     private static final String HANDLER_CONSUMER_CONFIGS = "handler.consumer.configs";
 
-    private static final String HAWKEYE_IBMMQ_URI = "hosts.ibmmq.hawkeye.host";
-    private static final String HAWKEYE_COSMOS_URI = "hosts.cosmos.hawkeye.host";
-    private static final String HAWKEYE_IBMMQ_USERNAME = "hosts.ibmmq.hawkeye.username";
-    private static final String HAWKEYE_IBMMQ_PASSWORD = "hosts.ibmmq.hawkeye.password";
-    private static final String HAWKEYE_SQL_URI = "hosts.sql.hawkeye.host";
-    private static final String HAWKEYE_SQL_READONLY_URI = "hosts.sql.readonly.hawkeye.host";
-    private static final String HAWKEYE_LOCAL_DATASTORE_URI = "hosts.sql.hawkeye.local.datastore";
-    private static final String HAWKEYE_AZURE_SQL_URI = "hosts.azure.sql.hawkeye.host";
+    private static final String FLEXIWMS_IBMMQ_URI = "hosts.ibmmq.flexiwms.host";
+    private static final String FLEXIWMS_COSMOS_URI = "hosts.cosmos.flexiwms.host";
+    private static final String FLEXIWMS_IBMMQ_USERNAME = "hosts.ibmmq.flexiwms.username";
+    private static final String FLEXIWMS_IBMMQ_PASSWORD = "hosts.ibmmq.flexiwms.password";
+    private static final String FLEXIWMS_SQL_URI = "hosts.sql.flexiwms.host";
+    private static final String FLEXIWMS_SQL_READONLY_URI = "hosts.sql.readonly.flexiwms.host";
+    private static final String FLEXIWMS_LOCAL_DATASTORE_URI = "hosts.sql.flexiwms.local.datastore";
+    private static final String FLEXIWMS_AZURE_SQL_URI = "hosts.azure.sql.flexiwms.host";
 
     private static final String METRICS_SINK_URI = "metrics.writer.sink.uri";
     private static final String METRICS_COLLECTION_ENABLED = "metrics.collection.enabled";
@@ -82,8 +82,8 @@ public class CommonConfig {
     private static final String METRICS_THREADS_STATS_PRINT = "metrics.thread.stats.print";
 
     private static final String DEFAULT_ROOT_PATH = "/etc/secrets";
-    private static final String SYSTEM_NAME = "hawkeye.service.systemName";
-    private static final String SERVICE_NAME = "hawkeye.service.name";
+    private static final String SYSTEM_NAME = "flexiwms.service.systemName";
+    private static final String SERVICE_NAME = "flexiwms.service.name";
     private static final String ENVIRONMENT = "environment";
     private static final String CCM_ENVIRONMENT_TYPE = "runtime.context.environmentType";
 
@@ -113,8 +113,8 @@ public class CommonConfig {
     private static final String CCM2_DIRECTORY = "ccm.directory";
     private static final String CCM2_LOAD_ORDER = "ccm.loadOrder";
 
-    private static final String HAWKEYE_COMMON_DATA_DB_ENABLED = "facility.common.data.db.enabled";
-    private static final String HAWKEYE_COMMON_DATA_STORE_TYPE = "hawkeye.common.datastore.type";
+    private static final String FLEXIWMS_COMMON_DATA_DB_ENABLED = "facility.common.data.db.enabled";
+    private static final String FLEXIWMS_COMMON_DATA_STORE_TYPE = "flexiwms.common.datastore.type";
 
     private static String SYSTEM_NAME_VALUE;
     private static String ENVIRONMENT_VALUE;
@@ -127,8 +127,8 @@ public class CommonConfig {
         FCID_VALUE = EnvironmentUtils.getSystemPropertyWithFallback(String.class, FCID, "");
         SERVICE_NAME_VALUE = EnvironmentUtils.getSystemPropertyWithFallback(String.class, SERVICE_NAME, "");
 
-        SECRETS_ROOT_PATH_PROPERTY = "hawkeye." + SYSTEM_NAME_VALUE + ".secrets.path";
-        SECRETSMANAGER_ENABLED = "hawkeye." + SYSTEM_NAME_VALUE + ".secrets.enabled";
+        SECRETS_ROOT_PATH_PROPERTY = "flexiwms." + SYSTEM_NAME_VALUE + ".secrets.path";
+        SECRETSMANAGER_ENABLED = "flexiwms." + SYSTEM_NAME_VALUE + ".secrets.enabled";
 
         config = initConfig();
         APPLICATION_CONFIG_PATH = createApplicationConfigPath(SERVICE_NAME_VALUE);
@@ -141,7 +141,7 @@ public class CommonConfig {
     }
 
     protected static String createApplicationConfigPath(final String applicationName) {
-        final var path = new String[]{"hawkeye", SYSTEM_NAME_VALUE, ENVIRONMENT_VALUE, FCID_VALUE, applicationName};
+        final var path = new String[]{"flexiwms", SYSTEM_NAME_VALUE, ENVIRONMENT_VALUE, FCID_VALUE, applicationName};
         return String.join(PATH_SEPARATOR, path);
     }
 
@@ -340,8 +340,8 @@ public class CommonConfig {
                 );
             }
 
-            public static final Supplier<String> hawkeye =
-                    () -> getKafkaHostFor("hawkeye");
+            public static final Supplier<String> flexiwms =
+                    () -> getKafkaHostFor("flexiwms");
 
             public static final Supplier<String> atlas =
                     () -> getKafkaHostFor("atlas");
@@ -372,62 +372,62 @@ public class CommonConfig {
             private IBMQ() {
             }
 
-            public static final Supplier<String> hawkeye =
-                    () -> getScopedConfigValue(HAWKEYE_IBMMQ_URI)
-                            .orElseThrow(() -> new MissingConfigurationException(HAWKEYE_IBMMQ_URI));
+            public static final Supplier<String> flexiwms =
+                    () -> getScopedConfigValue(FLEXIWMS_IBMMQ_URI)
+                            .orElseThrow(() -> new MissingConfigurationException(FLEXIWMS_IBMMQ_URI));
 
             public static final Supplier<String> getUserName =
-                    () -> getScopedConfigValue(HAWKEYE_IBMMQ_USERNAME)
-                            .orElseThrow(() -> new MissingConfigurationException(HAWKEYE_IBMMQ_USERNAME));
+                    () -> getScopedConfigValue(FLEXIWMS_IBMMQ_USERNAME)
+                            .orElseThrow(() -> new MissingConfigurationException(FLEXIWMS_IBMMQ_USERNAME));
 
             public static final Supplier<String> getPassword =
-                    () -> getScopedConfigValue(HAWKEYE_IBMMQ_PASSWORD)
-                            .orElseThrow(() -> new MissingConfigurationException(HAWKEYE_IBMMQ_PASSWORD));
+                    () -> getScopedConfigValue(FLEXIWMS_IBMMQ_PASSWORD)
+                            .orElseThrow(() -> new MissingConfigurationException(FLEXIWMS_IBMMQ_PASSWORD));
         }
 
         public static class Cosmos {
             private Cosmos() {
             }
 
-            public static final Supplier<String> hawkeye =
-                    () -> getScopedConfigValue(HAWKEYE_COSMOS_URI)
-                            .orElseThrow(() -> new MissingConfigurationException(HAWKEYE_COSMOS_URI));
+            public static final Supplier<String> flexiwms =
+                    () -> getScopedConfigValue(FLEXIWMS_COSMOS_URI)
+                            .orElseThrow(() -> new MissingConfigurationException(FLEXIWMS_COSMOS_URI));
         }
 
         public static class Sql {
             private Sql() {
             }
 
-            public static final Supplier<String> hawkeye =
-                    () -> getScopedConfigValue(HAWKEYE_SQL_URI)
-                            .orElseThrow(() -> new MissingConfigurationException(HAWKEYE_SQL_URI));
+            public static final Supplier<String> flexiwms =
+                    () -> getScopedConfigValue(FLEXIWMS_SQL_URI)
+                            .orElseThrow(() -> new MissingConfigurationException(FLEXIWMS_SQL_URI));
 
-            public static final Supplier<String> hawkeyeLocalDatastore =
-                    () -> getScopedConfigValue(HAWKEYE_LOCAL_DATASTORE_URI)
-                            .orElseThrow(() -> new MissingConfigurationException(HAWKEYE_LOCAL_DATASTORE_URI));
+            public static final Supplier<String> flexiwmsLocalDatastore =
+                    () -> getScopedConfigValue(FLEXIWMS_LOCAL_DATASTORE_URI)
+                            .orElseThrow(() -> new MissingConfigurationException(FLEXIWMS_LOCAL_DATASTORE_URI));
         }
 
         public static class SqlReadOnly {
             private SqlReadOnly() {
             }
 
-            public static final Supplier<String> hawkeye =
-                    () -> getScopedConfigValue(HAWKEYE_SQL_READONLY_URI)
-                            .orElseThrow(() -> new MissingConfigurationException(HAWKEYE_SQL_READONLY_URI));
+            public static final Supplier<String> flexiwms =
+                    () -> getScopedConfigValue(FLEXIWMS_SQL_READONLY_URI)
+                            .orElseThrow(() -> new MissingConfigurationException(FLEXIWMS_SQL_READONLY_URI));
         }
 
         public static class AzureSql {
             private AzureSql() {
             }
 
-            public static final Supplier<String> hawkeye =
-                    () -> getScopedConfigValue(HAWKEYE_AZURE_SQL_URI)
-                            .orElseThrow(() -> new MissingConfigurationException(HAWKEYE_AZURE_SQL_URI));
+            public static final Supplier<String> flexiwms =
+                    () -> getScopedConfigValue(FLEXIWMS_AZURE_SQL_URI)
+                            .orElseThrow(() -> new MissingConfigurationException(FLEXIWMS_AZURE_SQL_URI));
         }
     }
 
-    public static class HawkeyeCommonDataStore {
-        private HawkeyeCommonDataStore() {
+    public static class FlexiWMSCommonDataStore {
+        private FlexiWMSCommonDataStore() {
         }
 
         public static final String FACILITY_COMMON_DATA_DB_ENABLED = "facility.common.data.db.enabled";
@@ -437,11 +437,11 @@ public class CommonConfig {
                         .map(Boolean::parseBoolean)
                         .orElse(false);
 
-        private static final String HAWKEYE_COMMON_DATA_STORE_TYPE = "hawkeye.common.datastore.type";
+        private static final String FLEXIWMS_COMMON_DATA_STORE_TYPE = "flexiwms.common.datastore.type";
 
         public static final Supplier<String> dataStoreType =
-                () -> getScopedConfigValue(HAWKEYE_COMMON_DATA_STORE_TYPE)
-                        .orElseThrow(() -> new MissingConfigurationException(HAWKEYE_COMMON_DATA_STORE_TYPE));
+                () -> getScopedConfigValue(FLEXIWMS_COMMON_DATA_STORE_TYPE)
+                        .orElseThrow(() -> new MissingConfigurationException(FLEXIWMS_COMMON_DATA_STORE_TYPE));
     }
 
     public static class Site {
